@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: fivem-case-dossier
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: npm start
+    envVars:
+      - key: EDIT_PIN
+        value: ""

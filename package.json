@@ -1,0 +1,12 @@
+{
+  "name": "fivem-case-dossier",
+  "version": "1.2.0",
+  "description": "Multi-user FiveM Court Investigation Case Dossier with live config.js sync",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
