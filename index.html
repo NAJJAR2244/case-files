@@ -117,6 +117,242 @@
       border-color: rgba(197, 157, 95, 0.45);
     }
 
+    /* Theme: Manila Evidence Folder (Kraft Cardboard + Red Stencil Stamp) */
+    .viewer-shell[data-theme="manila-evidence"],
+    .print-container[data-theme="manila-evidence"] {
+      --paper-bg: #f4ebd8;
+      --paper-edge: #ddceb0;
+      --paper-line: #cbb995;
+      --ink-primary: #1f170f;
+      --ink-secondary: #4e3d2b;
+      --ink-muted: #75614b;
+      --stamp-red: #911c1c;
+      --link-bg: #ebe1cb;
+      --link-border: #bfa97e;
+      --link-color: #6b2414;
+    }
+
+    .viewer-shell[data-theme="manila-evidence"] .cover-surface,
+    .print-container[data-theme="manila-evidence"] .cover-surface {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(90, 60, 25, 0.025) 0px,
+          rgba(90, 60, 25, 0.025) 2px,
+          transparent 2px,
+          transparent 6px
+        ),
+        radial-gradient(circle at 25% 20%, rgba(255, 236, 198, 0.28), transparent 55%),
+        linear-gradient(150deg, #caa878 0%, #b59160 65%, #9f7c4c 100%);
+      color: #21170e;
+      border: 2px solid #8a693c;
+      box-shadow: inset 0 0 38px rgba(45, 26, 8, 0.25);
+    }
+
+    .viewer-shell[data-theme="manila-evidence"] .cover-inner-frame,
+    .print-container[data-theme="manila-evidence"] .cover-inner-frame {
+      background: rgba(255, 248, 232, 0.14);
+      border: 1.5px dashed rgba(82, 55, 24, 0.42);
+    }
+
+    .viewer-shell[data-theme="manila-evidence"] .cover-agency,
+    .viewer-shell[data-theme="manila-evidence"] .cover-meta-label,
+    .viewer-shell[data-theme="manila-evidence"] .cover-open-hint {
+      color: #4a3319;
+    }
+
+    .viewer-shell[data-theme="manila-evidence"] .cover-title {
+      color: #1a120a;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .viewer-shell[data-theme="manila-evidence"] .cover-subtitle,
+    .viewer-shell[data-theme="manila-evidence"] .cover-meta-value {
+      color: #2c1e11;
+    }
+
+    .viewer-shell[data-theme="manila-evidence"] .cover-case-num {
+      background: #f6eedc;
+      border-color: #7c5b30;
+      color: #26180a;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+    }
+
+    .viewer-shell[data-theme="manila-evidence"] .cover-emblem {
+      border-color: rgba(88, 59, 25, 0.65);
+      background: rgba(246, 238, 220, 0.45);
+    }
+
+    .viewer-shell[data-theme="manila-evidence"] .cover-meta {
+      border-top-color: rgba(88, 59, 25, 0.35);
+      background: rgba(247, 239, 221, 0.68);
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(110, 77, 36, 0.35);
+    }
+
+    .viewer-shell[data-theme="manila-evidence"] .cover-stamp,
+    .print-container[data-theme="manila-evidence"] .cover-stamp,
+    .viewer-shell[data-theme="top-secret"] .cover-stamp,
+    .print-container[data-theme="top-secret"] .cover-stamp {
+      font-size: 1.45rem;
+      padding: 7px 22px;
+      border: 4px double #8e1919;
+      color: #8e1919;
+      background: rgba(142, 25, 25, 0.07);
+      letter-spacing: 2px;
+      transform: rotate(-9deg);
+      box-shadow: 0 0 0 1px rgba(142, 25, 25, 0.2);
+    }
+
+    /* Manila Folder Side Tab */
+    .manila-tab-pill {
+      position: absolute;
+      top: 26px;
+      left: -2px;
+      background: #b69262;
+      color: #1f150b;
+      border: 1.5px solid #806035;
+      border-left: none;
+      padding: 6px 12px 6px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: 0 8px 8px 0;
+      box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Theme: Top Secret Dossier (Vertical Kraft Folder + Classified Strip) */
+    .viewer-shell[data-theme="top-secret"],
+    .print-container[data-theme="top-secret"] {
+      --paper-bg: #f1e8d6;
+      --paper-edge: #d8ccb3;
+      --paper-line: #c4b596;
+      --ink-primary: #1a1510;
+      --ink-secondary: #4a3f34;
+      --ink-muted: #716558;
+      --stamp-red: #991b1b;
+    }
+
+    .viewer-shell[data-theme="top-secret"] .cover-surface,
+    .print-container[data-theme="top-secret"] .cover-surface {
+      background:
+        radial-gradient(circle at 60% 25%, rgba(255, 242, 210, 0.25), transparent 60%),
+        linear-gradient(165deg, #c6a87f 0%, #b19166 70%, #9b7c53 100%);
+      color: #1c150e;
+      border: 2px solid #7d5f37;
+      box-shadow: inset 0 0 30px rgba(35, 20, 5, 0.2);
+    }
+
+    .viewer-shell[data-theme="top-secret"] .cover-inner-frame,
+    .print-container[data-theme="top-secret"] .cover-inner-frame {
+      background: rgba(255, 250, 238, 0.12);
+      border: 1px solid rgba(75, 52, 24, 0.32);
+    }
+
+    .viewer-shell[data-theme="top-secret"] .cover-title {
+      color: #171009;
+    }
+
+    .viewer-shell[data-theme="top-secret"] .cover-subtitle,
+    .viewer-shell[data-theme="top-secret"] .cover-agency,
+    .viewer-shell[data-theme="top-secret"] .cover-meta-label,
+    .viewer-shell[data-theme="top-secret"] .cover-meta-value,
+    .viewer-shell[data-theme="top-secret"] .cover-open-hint {
+      color: #2b1e11;
+    }
+
+    .viewer-shell[data-theme="top-secret"] .cover-case-num {
+      background: #8e1919;
+      border-color: #5e0d0d;
+      color: #fff7ed;
+    }
+
+    .viewer-shell[data-theme="top-secret"] .cover-meta {
+      background: rgba(247, 240, 224, 0.78);
+      border: 1px solid rgba(100, 72, 36, 0.35);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    .viewer-shell[data-theme="top-secret"] .cover-emblem {
+      border-color: rgba(142, 25, 25, 0.6);
+      background: rgba(255, 245, 225, 0.55);
+    }
+
+    /* Theme: Tactical SWAT / Special Operations */
+    .viewer-shell[data-theme="swat-tactical"],
+    .print-container[data-theme="swat-tactical"] {
+      --paper-bg: #12151a;
+      --paper-edge: #1e232c;
+      --paper-line: #2a313e;
+      --ink-primary: #f1f5f9;
+      --ink-secondary: #94a3b8;
+      --ink-muted: #64748b;
+      --stamp-red: #ef4444;
+      --stamp-blue: #38bdf8;
+      --stamp-green: #22c55e;
+      --link-bg: #1b2029;
+      --link-border: #3b4454;
+      --link-color: #f87171;
+    }
+
+    .viewer-shell[data-theme="swat-tactical"] .cover-surface,
+    .print-container[data-theme="swat-tactical"] .cover-surface {
+      background:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0 4px, transparent 4px 10px),
+        linear-gradient(155deg, #171a20 0%, #0d0f13 70%, #08090c 100%);
+      border: 2px solid #b91c1c;
+    }
+
+    .viewer-shell[data-theme="swat-tactical"] .cover-inner-frame {
+      border-color: rgba(239, 68, 68, 0.38);
+      background: rgba(8, 10, 14, 0.45);
+    }
+
+    .viewer-shell[data-theme="swat-tactical"] .cover-case-num {
+      background: rgba(185, 28, 28, 0.22);
+      border-color: rgba(239, 68, 68, 0.65);
+      color: #fecaca;
+    }
+
+    .viewer-shell[data-theme="swat-tactical"] .page-surface,
+    .print-container[data-theme="swat-tactical"] .page-surface {
+      background-image: linear-gradient(to bottom, rgba(239, 68, 68, 0.03), rgba(0, 0, 0, 0.25));
+      border-color: #2a313e;
+    }
+
+    .viewer-shell[data-theme="swat-tactical"] .page-header,
+    .viewer-shell[data-theme="swat-tactical"] .page-footer {
+      background: rgba(8, 10, 14, 0.55);
+    }
+
+    .viewer-shell[data-theme="swat-tactical"] .block-heading {
+      color: #fca5a5;
+    }
+
+    .viewer-shell[data-theme="swat-tactical"] .block-kv-grid,
+    .viewer-shell[data-theme="swat-tactical"] .toc-item-btn,
+    .viewer-shell[data-theme="swat-tactical"] .block-image-card {
+      background: rgba(18, 22, 30, 0.85);
+      border-color: #2d3545;
+    }
+
+    .viewer-shell[data-theme="swat-tactical"] .block-quote {
+      background: rgba(239, 68, 68, 0.08);
+      border-right-color: #ef4444;
+    }
+
+    .viewer-shell[data-theme="swat-tactical"] .quote-text {
+      color: #fee2e2;
+    }
+
+    .viewer-shell[data-theme="swat-tactical"] .corner-turn-btn {
+      background: rgba(28, 32, 42, 0.94);
+      color: #f1f5f9;
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
     * {
       box-sizing: border-box;
     }
@@ -837,6 +1073,133 @@
       color: #ffffff;
     }
 
+    /* Mugshot & Suspect Status Card */
+    .mugshot-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 11px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.52);
+      border: 1px solid var(--paper-line);
+    }
+
+    .viewer-shell[data-theme="dark-mdt"] .mugshot-card,
+    .viewer-shell[data-theme="swat-tactical"] .mugshot-card {
+      background: rgba(12, 16, 23, 0.75);
+    }
+
+    .mugshot-photo {
+      width: 64px;
+      height: 76px;
+      border-radius: 5px;
+      object-fit: cover;
+      border: 2px solid var(--accent-gold);
+      background: #14171d;
+      flex-shrink: 0;
+      cursor: zoom-in;
+    }
+
+    .mugshot-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .suspect-status-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(169, 35, 35, 0.14);
+      border: 1px solid rgba(169, 35, 35, 0.45);
+      color: var(--stamp-red);
+    }
+
+    .suspect-status-badge.status-green {
+      background: rgba(29, 107, 66, 0.14);
+      border-color: rgba(29, 107, 66, 0.45);
+      color: var(--stamp-green);
+    }
+
+    .suspect-status-badge.status-blue {
+      background: rgba(30, 75, 133, 0.14);
+      border-color: rgba(30, 75, 133, 0.45);
+      color: var(--stamp-blue);
+    }
+
+    /* Chain of Custody Table */
+    .custody-table-wrap {
+      overflow-x: auto;
+      border-radius: 6px;
+      border: 1px solid var(--paper-line);
+    }
+
+    .custody-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.76rem;
+      text-align: right;
+    }
+
+    .custody-table th {
+      background: rgba(35, 44, 61, 0.9);
+      color: #f4ead5;
+      padding: 6px 8px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .custody-table td {
+      padding: 6px 8px;
+      border-top: 1px solid var(--paper-line);
+      color: var(--ink-primary);
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .viewer-shell[data-theme="dark-mdt"] .custody-table td,
+    .viewer-shell[data-theme="swat-tactical"] .custody-table td {
+      background: rgba(12, 16, 23, 0.65);
+    }
+
+    /* Live Hand-Drawn Signature Block */
+    .signature-box {
+      border: 1px dashed var(--paper-line);
+      border-radius: 6px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .viewer-shell[data-theme="dark-mdt"] .signature-box,
+    .viewer-shell[data-theme="swat-tactical"] .signature-box {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .signature-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.8rem;
+    }
+
+    .signature-img {
+      max-width: 175px;
+      max-height: 70px;
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 4px;
+      padding: 3px 6px;
+      border: 1px solid #d5cab2;
+    }
+
     /* Table of Contents Buttons */
     .toc-list {
       display: flex;
@@ -1082,6 +1445,58 @@
       cursor: pointer;
     }
 
+    .evidence-link-row {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    .evidence-link-row .evidence-link-card {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .link-preview-btn {
+      font-family: var(--font-ar);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(197, 157, 95, 0.5);
+      background: rgba(197, 157, 95, 0.16);
+      color: var(--ink-primary);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .viewer-shell[data-theme="dark-mdt"] .link-preview-btn,
+    .viewer-shell[data-theme="swat-tactical"] .link-preview-btn {
+      color: #f5dfb2;
+    }
+
+    .link-preview-btn:hover {
+      background: rgba(197, 157, 95, 0.32);
+    }
+
+    .lightbox-media-slot {
+      width: min(860px, 92vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lightbox-media-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 75vh;
+      border-radius: 10px;
+      border: 2px solid rgba(197, 157, 95, 0.55);
+      background: #000;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+    }
+
     /* Responsive Single-Page Mode on narrow screens */
     @media (max-width: 920px) {
       .book-viewport {
@@ -1183,7 +1598,8 @@
         overflow: visible !important;
       }
 
-      .print-page .corner-turn-btn {
+      .print-page .corner-turn-btn,
+      .print-page .link-preview-btn {
         display: none !important;
       }
 
@@ -1196,284 +1612,597 @@
   <link rel="stylesheet" href="editor.css" />
 </head>
 <body>
+  <!-- Security Login Gate (Fingerprint + Username/Password) -->
+  <div class="login-gate-overlay" id="login-gate" style="display: none;">
+    <div class="login-card">
+      <div class="login-badge-top">DOJ SECURITY GATE // التحقق الأمني</div>
+      <h2 class="login-title">بوابة نظام التحقيقات والقضايا</h2>
+      <p class="login-sub">أدخل بيانات الحساب وامسح البصمة للدخول إلى الأقسام والملفات المصرح لك بها</p>
+
+      <form id="login-form" class="login-form">
+        <div class="form-group">
+          <label>اسم المستخدم</label>
+          <input type="text" id="login-username" autocomplete="username" placeholder="مثال: admin" required />
+        </div>
+        <div class="form-group">
+          <label>كلمة المرور</label>
+          <input type="password" id="login-password" autocomplete="current-password" placeholder="••••••••" required />
+        </div>
+
+        <button type="submit" class="fingerprint-btn" id="btn-login-submit">
+          <span class="fp-scanner-ring" id="fp-scanner-ring">
+            <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M32 10c-11 0-20 8.5-20 19.5 0 6.5 1.8 12.2 4.6 17" />
+              <path d="M52 29.5C52 18.5 43 10 32 10" />
+              <path d="M18 30c0-7.7 6.3-14 14-14s14 6.3 14 14c0 5.5-1.5 11.2-4.5 16.5" />
+              <path d="M24 30c0-4.4 3.6-8 8-8s8 3.6 8 8c0 5-1.4 10.5-4.5 16" />
+              <path d="M30 30c0-1.1.9-2 2-2s2 .9 2 2c0 4.5-1.5 10-4.5 15.5" />
+              <path d="M21 38c1.5 4.2 3.2 8 5.2 11.2" />
+              <path d="M47 36c-.8 4.4-2.3 8.8-4.5 13" />
+            </svg>
+            <span class="fp-scan-line"></span>
+          </span>
+          <span class="fp-btn-text" id="fp-btn-text">مسح البصمة وتسجيل الدخول</span>
+        </button>
+
+        <div class="login-error" id="login-error" style="display: none;"></div>
+      </form>
+
+      <div class="login-footer-hint">
+        الحساب الافتراضي لأول دخول: <code>admin</code> / <code>admin123</code> (غيّر كلمة المرور من تبويب 🛡️ الإدارة)
+      </div>
+    </div>
+  </div>
+
   <div class="app-layout" id="app-layout">
-    <!-- Top App Toolbar -->
+    <!-- Clean Single-Row Portal Navbar -->
     <header class="app-toolbar">
       <div class="toolbar-brand">
         <span class="brand-badge">FiveM DOJ</span>
         <div>
-          <div class="brand-title">محرر ملفات التحقيق القضائية</div>
+          <div class="brand-title">بوابة التحقيقات والقضايا</div>
           <div class="brand-sub" id="autosave-status">الحفظ التلقائي مفعّل</div>
         </div>
-        <div class="case-switcher-bar">
-          <select id="case-switcher-select" class="case-switcher-select" title="التبديل بين ملفات القضايا"></select>
-          <button type="button" class="mini-btn mini-btn-gold" id="btn-toolbar-new-case">+ قضية جديدة</button>
-        </div>
+        <nav class="portal-nav" id="portal-nav">
+          <button type="button" class="nav-pill active" data-nav="departments" id="nav-btn-departments">🗂️ الأقسام</button>
+          <button type="button" class="nav-pill" data-nav="config" id="nav-btn-config">⚙️ الكونفيق والنسخ</button>
+          <button type="button" class="nav-pill" data-nav="logs" id="nav-btn-logs" style="display: none;">📜 سجل اللوقات</button>
+          <button type="button" class="nav-pill" data-nav="admin" id="nav-btn-admin" style="display: none;">🛡️ لوحة الإدارة</button>
+        </nav>
       </div>
 
       <div class="toolbar-actions">
-        <span class="sync-pill" id="config-sync-pill" title="حالة المزامنة مع ملف config.js">جاري الفحص...</span>
-        <button type="button" class="tb-btn" id="btn-toggle-mode">
-          👁️ معاينة وضع المحكمة
-        </button>
-        <button type="button" class="tb-btn tb-btn-primary" id="btn-export-court-html">
-          📤 تصدير ملف تفاعلي للدسكورد
-        </button>
-        <button type="button" class="tb-btn" id="btn-export-pdf">
-          🖨️ تصدير PDF
-        </button>
-        <button type="button" class="tb-btn" id="btn-save-json">
-          💾 حفظ مسودة
-        </button>
-        <label class="tb-btn" for="input-load-json">
-          📂 فتح مسودة
-          <input type="file" id="input-load-json" accept=".json,application/json" hidden />
-        </label>
-        <button type="button" class="tb-btn tb-btn-danger" id="btn-reset-sample">
-          ↺ استعادة القالب
-        </button>
+        <span class="user-session-badge" id="session-user-badge" style="display: none;"></span>
+        <span class="sync-pill" id="config-sync-pill" title="حالة المزامنة">جاري الفحص...</span>
+        <button type="button" class="tb-btn" id="btn-change-my-password" style="display: none;" title="تغيير كلمة المرور الخاصة بي">🔑 كلمة المرور</button>
+        <button type="button" class="tb-btn" id="btn-logout" style="display: none;" title="تسجيل الخروج">🚪 خروج</button>
       </div>
     </header>
 
-    <div class="app-workspace">
-      <!-- Editor Sidebar -->
-      <aside class="editor-sidebar" id="editor-sidebar">
-        <div class="editor-tabs editor-tabs-4">
-          <button type="button" class="editor-tab active" data-tab="cases">📁 القضايا</button>
-          <button type="button" class="editor-tab" data-tab="cover">🪪 الغلاف</button>
-          <button type="button" class="editor-tab" data-tab="pages">📄 الصفحات</button>
-          <button type="button" class="editor-tab" data-tab="share">⚙️ الكونفيق</button>
-        </div>
-
-        <!-- Tab 0: Multi-Case Manager -->
-        <div class="editor-panel active" id="panel-cases">
-          <div class="pages-bar-header">
-            <span>أرشيف القضايا (<span id="cases-total-count">0</span>)</span>
-            <div class="inline-upload-row">
-              <button type="button" class="mini-btn" id="btn-dup-current-case" title="نسخ القضية المفتوحة">📄 نسخ</button>
-              <button type="button" class="mini-btn mini-btn-gold" id="btn-create-case">+ قضية جديدة</button>
-            </div>
+    <!-- SCREEN 1: Departments Home -->
+    <section class="portal-view active" id="view-departments">
+      <div class="portal-container">
+        <div class="portal-hero-bar">
+          <div>
+            <h1 class="portal-h1">أقسام التحقيق والقضايا</h1>
+            <p class="portal-desc">اختر القسم للدخول إلى قضاياه، أو ابحث مباشرة عن أي قضية مصرح لك بها.</p>
           </div>
-
-          <div class="form-group">
-            <input type="text" id="cases-search-input" placeholder="🔍 ابحث برقم القضية أو اسم المتهم أو العنوان..." />
-          </div>
-
-          <div class="cases-archive-list" id="cases-archive-list"></div>
-        </div>
-
-        <!-- Tab 1: Cover & Case Metadata -->
-        <div class="editor-panel" id="panel-cover">
-          <div class="form-group">
-            <label>الجهة / الوزارة / الإدارة</label>
-            <input type="text" id="meta-agency" placeholder="مثال: إدارة التحقيقات الجنائية - LSPD" />
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label data-label-for="caseNumber">رقم القضية</label>
-              <input type="text" id="meta-case-number" placeholder="CASE-2026-0418" />
-            </div>
-            <div class="form-group">
-              <label>الختم الرسمي على الغلاف</label>
-              <input type="text" id="meta-stamp" placeholder="محال للمحكمة / سري" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label>عنوان ملف التحقيق</label>
-            <input type="text" id="meta-title" placeholder="عنوان القضية" />
-          </div>
-
-          <div class="form-group">
-            <label>الوصف المختصر على الغلاف</label>
-            <input type="text" id="meta-subtitle" placeholder="ملف تحقيق متكامل مرفوع إلى المحكمة العليا" />
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label data-label-for="suspect">اسم المتهم</label>
-              <input type="text" id="meta-suspect" />
-            </div>
-            <div class="form-group">
-              <label data-label-for="suspectId">رقم الهوية</label>
-              <input type="text" id="meta-suspect-id" />
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label data-label-for="officer">المحققين</label>
-              <input type="text" id="meta-officer" />
-            </div>
-            <div class="form-group">
-              <label data-label-for="date">التاريخ</label>
-              <input type="text" id="meta-date" />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label data-label-for="court">المحكمة المختصة</label>
-            <input type="text" id="meta-court" placeholder="المحكمة الجنائية العليا - لوس سانتوس" />
-          </div>
-
-          <div class="form-group">
-            <label>شعار الغلاف (رابط صورة أو رفع ملف - اختياري)</label>
-            <div class="inline-upload-row">
-              <input type="text" id="meta-logo" placeholder="اتركه فارغاً للشعار الافتراضي أو الصق رابط صورة" />
-              <label class="mini-btn" for="input-logo-upload">
-                رفع صورة
-                <input type="file" id="input-logo-upload" accept="image/*" hidden />
-              </label>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label>تصميم وثيم الملف</label>
-              <select id="meta-theme">
-                <option value="classic">رسمي (كحلي وذهبي + ورق كريمي)</option>
-                <option value="vintage">أرشيف قديم (بني جلدي + ورق عتيق)</option>
-                <option value="dark-mdt">نظام محكمة حديث (MDT داكن)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>العلامة المائية بالخلفية</label>
-              <select id="meta-watermark">
-                <option value="on">مفعّلة (رقم القضية)</option>
-                <option value="off">مخفية</option>
-              </select>
-            </div>
-          </div>
-
-          <details class="labels-customizer">
-            <summary>✏️ تعديل مسميات حقول الغلاف (تتعدل على الصورة مباشرة)</summary>
-            <div class="labels-customizer-grid">
-              <div class="form-group"><label>مسمى المتهم</label><input type="text" id="lbl-suspect" /></div>
-              <div class="form-group"><label>مسمى الهوية</label><input type="text" id="lbl-suspectId" /></div>
-              <div class="form-group"><label>مسمى المحقق</label><input type="text" id="lbl-officer" /></div>
-              <div class="form-group"><label>مسمى التاريخ</label><input type="text" id="lbl-date" /></div>
-              <div class="form-group"><label>مسمى المحكمة</label><input type="text" id="lbl-court" /></div>
-              <div class="form-group"><label>مسمى رقم القضية</label><input type="text" id="lbl-caseNumber" /></div>
-            </div>
-          </details>
-        </div>
-
-        <!-- Tab 2: Pages & Content Blocks -->
-        <div class="editor-panel" id="panel-pages">
-          <div class="pages-bar-header">
-            <span>صفحات التحقيق</span>
-            <div class="inline-upload-row">
-              <button type="button" class="mini-btn" id="btn-undo-edit" disabled title="تراجع عن آخر خطوة (إضافة أو حذف)">↩️ تراجع</button>
-              <select id="select-page-template" class="template-select" title="اختر قالب صفحة">
-                <option value="blank">صفحة فارغة</option>
-                <option value="incident">قالب: محضر ضبط</option>
-                <option value="evidence">قالب: صور وروابط أدلة</option>
-                <option value="interrogation">قالب: استجواب وشهادة</option>
-                <option value="indictment">قالب: لائحة اتهام</option>
-              </select>
-              <button type="button" class="mini-btn mini-btn-gold" id="btn-add-page">+ إضافة</button>
-            </div>
-          </div>
-
-          <div class="paste-tip-box">
-            💡 تلميح: تقدر تنسخ أي لقطة شاشة وتضغط <strong>Ctrl + V</strong> هنا لإضافتها فوراً كصورة دليل في الصفحة المفتوحة!
-          </div>
-
-          <div class="pages-list" id="editor-pages-list"></div>
-
-          <div class="selected-page-editor" id="selected-page-editor">
-            <!-- Populated dynamically -->
+          <div class="portal-hero-actions">
+            <button type="button" class="tb-btn my-cases-btn" id="btn-filter-my-cases" title="تصفية لعرض القضايا المسندة لك فقط">🎯 قضاياي المسندة فقط</button>
+            <select id="select-case-template" class="template-select" title="قالب القضية الجديدة">
+              <option value="full-criminal">قالب: قضية جنائية متكاملة</option>
+              <option value="evidence-folder">قالب: ملف أدلة (EVIDENCE)</option>
+              <option value="top-secret">قالب: ملف سري (TOP SECRET)</option>
+              <option value="swat-raid">قالب: مداهمة قوات خاصة (SWAT)</option>
+              <option value="court-lawsuit">قالب: صحيفة دعوى للمحكمة</option>
+              <option value="field-report">قالب: محضر ضبط سريع</option>
+            </select>
+            <button type="button" class="tb-btn tb-btn-primary" id="btn-toolbar-new-case">+ قضية جديدة</button>
           </div>
         </div>
 
-        <!-- Tab 3: Config Sync & Discord Sharing -->
-        <div class="editor-panel" id="panel-share">
+        <div class="portal-search-row">
+          <input type="text" id="global-case-search" class="portal-search-input" placeholder="🔍 ابحث في جميع قضاياك برقم القضية، اسم المتهم، المحقق، أو العنوان..." />
+        </div>
+
+        <div id="global-search-results" style="display: none;" class="cases-cards-grid"></div>
+
+        <div class="dept-cards-grid" id="departments-grid"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: Cases inside Selected Department -->
+    <section class="portal-view" id="view-dept-cases">
+      <div class="portal-container">
+        <div class="portal-hero-bar">
+          <div class="inline-upload-row" style="gap:12px;flex-wrap:wrap;">
+            <button type="button" class="tb-btn" id="btn-back-to-depts">→ رجوع للأقسام</button>
+            <div>
+              <h1 class="portal-h1" id="dept-screen-title">القضايا العامة</h1>
+              <p class="portal-desc" id="dept-screen-sub">عرض وإدارة ملفات هذا القسم (<span id="cases-total-count">0</span>)</p>
+            </div>
+          </div>
+          <div class="portal-hero-actions">
+            <button type="button" class="tb-btn my-cases-btn" id="btn-dept-my-cases" title="تصفية قضايا القسم للمسندة لك فقط">🎯 قضاياي المسندة</button>
+            <button type="button" class="tb-btn tb-btn-primary" id="btn-create-case">+ قضية جديدة بهذا القسم</button>
+          </div>
+        </div>
+
+        <div class="portal-search-row dept-filter-row">
+          <input type="text" id="cases-search-input" class="portal-search-input" placeholder="🔍 ابحث داخل هذا القسم برقم القضية أو اسم المتهم أو العنوان..." />
+          <div id="closed-dept-filters" class="closed-filters-group" style="display: none;">
+            <select id="filter-closed-origin-dept" class="template-select" title="تصفية حسب القسم المرسَل منه القضية">
+              <option value="all">📤 كل الأقسام المرسِلة</option>
+            </select>
+            <select id="filter-closed-suspect-status" class="template-select" title="تصفية حسب حالة المتهم">
+              <option value="all">⚖️ كل حالات المتهم</option>
+              <option value="قيد التحقيق">قيد التحقيق</option>
+              <option value="موقوف">موقوف / محتجز</option>
+              <option value="هارب / مطلوب">هارب / مطلوب</option>
+              <option value="مفرج عنه بكفالة">مفرج عنه بكفالة</option>
+              <option value="مدان">مدان بحكم قضائي</option>
+              <option value="بريء / أفرج عنه">بريء / أفرج عنه</option>
+            </select>
+            <button type="button" class="mini-btn" id="btn-reset-closed-filters" title="مسح التصفية" style="display: none;">✕ إعادة ضبط</button>
+          </div>
+        </div>
+
+        <div class="cases-cards-grid" id="cases-archive-list"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: Case Workspace (Focused 2-Tab Editor + 3D Flipbook) -->
+    <section class="portal-view" id="view-case-workspace">
+      <div class="case-topbar" id="case-topbar">
+        <div class="inline-upload-row" style="gap:10px;flex-wrap:wrap;">
+          <button type="button" class="tb-btn" id="btn-back-to-cases">→ رجوع للقضايا</button>
+          <span class="court-badge" id="workspace-case-num">CASE</span>
+          <span class="workspace-case-title" id="workspace-case-title">ملف القضية</span>
+          <span class="lock-status-pill" id="workspace-lock-badge" style="display: none;">🔒 معتمدة ومغلقة</span>
+        </div>
+        <div class="inline-upload-row" style="gap:7px;flex-wrap:wrap;">
+          <button type="button" class="tb-btn" id="btn-toggle-case-lock" style="display: none;" title="قفل أو فك قفل القضية بعد الاعتماد النهائي">🔒 قفل القضية</button>
+          <button type="button" class="tb-btn" id="btn-dup-current-case" title="نسخ القضية">📄 نسخ</button>
+          <button type="button" class="tb-btn" id="btn-toggle-mode">👁️ وضع المحكمة</button>
+          <button type="button" class="tb-btn" id="btn-copy-court-link">🔗 رابط المحكمة</button>
+          <button type="button" class="tb-btn tb-btn-primary" id="btn-export-court-html">📤 ملف للدسكورد</button>
+          <button type="button" class="tb-btn" id="btn-export-netlify-index">🌐 Netlify</button>
+          <button type="button" class="tb-btn" id="btn-export-pdf">🖨️ PDF</button>
+        </div>
+      </div>
+
+      <div class="app-workspace">
+        <!-- Focused 2-Tab Editor Sidebar -->
+        <aside class="editor-sidebar" id="editor-sidebar">
+          <div class="editor-tabs" id="editor-tabs-bar">
+            <button type="button" class="editor-tab active" data-tab="cover">🪪 بيانات الغلاف والقسم</button>
+            <button type="button" class="editor-tab" data-tab="pages">📄 صفحات ومحتوى القضية</button>
+          </div>
+
+          <!-- Tab 1: Cover & Case Metadata -->
+          <div class="editor-panel active" id="panel-cover">
+            <div class="form-group">
+              <label>القسم التابع له القضية (نقل القضية)</label>
+              <select id="meta-department"></select>
+            </div>
+            <div class="form-group">
+              <label>المحققون المسؤولون والمشاركون (صلاحية تعديل تلقائية للجميع)</label>
+              <div id="meta-assigned-users-box" class="assigned-users-picker"></div>
+            </div>
+
+            <div class="form-group">
+              <label>الجهة / الوزارة / الإدارة</label>
+              <input type="text" id="meta-agency" placeholder="مثال: إدارة التحقيقات الجنائية - LSPD" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label data-label-for="caseNumber">رقم القضية</label>
+                <input type="text" id="meta-case-number" placeholder="CASE-2026-0418" />
+              </div>
+              <div class="form-group">
+                <label>الختم الرسمي على الغلاف</label>
+                <input type="text" id="meta-stamp" placeholder="EVIDENCE / TOP SECRET / سري" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>عنوان ملف التحقيق</label>
+              <input type="text" id="meta-title" placeholder="عنوان القضية" />
+            </div>
+
+            <div class="form-group">
+              <label>الوصف المختصر على الغلاف</label>
+              <input type="text" id="meta-subtitle" placeholder="ملف تحقيق متكامل مرفوع إلى المحكمة العليا" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label data-label-for="suspect">اسم المتهم</label>
+                <input type="text" id="meta-suspect" />
+              </div>
+              <div class="form-group">
+                <label data-label-for="suspectId">رقم الهوية</label>
+                <input type="text" id="meta-suspect-id" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>حالة المتهم</label>
+                <select id="meta-suspect-status">
+                  <option value="قيد التحقيق">قيد التحقيق</option>
+                  <option value="موقوف">موقوف / محتجز</option>
+                  <option value="هارب / مطلوب">هارب / مطلوب أمنياً</option>
+                  <option value="مفرج عنه بكفالة">مفرج عنه بكفالة</option>
+                  <option value="مدان">مدان بحكم قضائي</option>
+                  <option value="بريء / أفرج عنه">بريء / أفرج عنه</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>صورة المتهم (Mugshot - رابط أو رفع)</label>
+                <div class="inline-upload-row">
+                  <input type="text" id="meta-suspect-photo" placeholder="https://... أو ارفع صورة" />
+                  <label class="mini-btn" title="رفع صورة المتهم">
+                    📸
+                    <input type="file" id="input-suspect-photo-upload" accept="image/*" hidden />
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div id="suspect-rap-alert" class="rap-alert-box" style="display: none;"></div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label data-label-for="officer">المحققين</label>
+                <input type="text" id="meta-officer" />
+              </div>
+              <div class="form-group">
+                <label data-label-for="date">التاريخ</label>
+                <input type="text" id="meta-date" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label data-label-for="court">المحكمة المختصة</label>
+              <input type="text" id="meta-court" placeholder="المحكمة الجنائية العليا - لوس سانتوس" />
+            </div>
+
+            <div class="form-group">
+              <label>شعار الغلاف (رابط صورة أو رفع ملف - اختياري)</label>
+              <div class="inline-upload-row">
+                <input type="text" id="meta-logo" placeholder="اتركه فارغاً للشعار الافتراضي أو الصق رابط صورة" />
+                <label class="mini-btn" for="input-logo-upload">
+                  رفع صورة
+                  <input type="file" id="input-logo-upload" accept="image/*" hidden />
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>تصميم وقالب الغلاف</label>
+                <select id="meta-theme">
+                  <option value="classic">رسمي (كحلي وذهبي + ورق كريمي)</option>
+                  <option value="manila-evidence">ملف أدلة كرافت (EVIDENCE)</option>
+                  <option value="top-secret">ملف سري للغاية (TOP SECRET)</option>
+                  <option value="swat-tactical">ملف قوات خاصة (SWAT)</option>
+                  <option value="vintage">أرشيف قديم (بني جلدي + ورق عتيق)</option>
+                  <option value="dark-mdt">نظام محكمة حديث (MDT داكن)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>العلامة المائية بالخلفية</label>
+                <select id="meta-watermark">
+                  <option value="on">مفعّلة (رقم القضية)</option>
+                  <option value="off">مخفية</option>
+                </select>
+              </div>
+            </div>
+
+            <details class="labels-customizer">
+              <summary>✏️ تعديل مسميات حقول الغلاف (تتعدل على الصورة مباشرة)</summary>
+              <div class="labels-customizer-grid">
+                <div class="form-group"><label>مسمى المتهم</label><input type="text" id="lbl-suspect" /></div>
+                <div class="form-group"><label>مسمى الهوية</label><input type="text" id="lbl-suspectId" /></div>
+                <div class="form-group"><label>مسمى المحقق</label><input type="text" id="lbl-officer" /></div>
+                <div class="form-group"><label>مسمى التاريخ</label><input type="text" id="lbl-date" /></div>
+                <div class="form-group"><label>مسمى المحكمة</label><input type="text" id="lbl-court" /></div>
+                <div class="form-group"><label>مسمى رقم القضية</label><input type="text" id="lbl-caseNumber" /></div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Tab 2: Pages & Content Blocks -->
+          <div class="editor-panel" id="panel-pages">
+            <div class="pages-bar-header">
+              <span>صفحات التحقيق</span>
+              <div class="inline-upload-row">
+                <button type="button" class="mini-btn" id="btn-undo-edit" disabled title="تراجع عن آخر خطوة">↩️ تراجع</button>
+                <select id="select-page-template" class="template-select" title="اختر قالب صفحة">
+                  <option value="blank">صفحة فارغة</option>
+                  <option value="incident">قالب: محضر ضبط ميداني</option>
+                  <option value="evidence">قالب: صور وروابط أدلة</option>
+                  <option value="interrogation">قالب: استجواب وشهادة</option>
+                  <option value="indictment">قالب: لائحة اتهام</option>
+                  <option value="surveillance">قالب: مراقبة وتحري سري</option>
+                  <option value="seized-items">قالب: جرد مضبوطات وأسلحة</option>
+                  <option value="medical-forensic">قالب: تقرير معملي / شرعي</option>
+                  <option value="court-verdict">قالب: محضر جلسة وحكم</option>
+                  <!-- Optional Module #13: Financial Trace -->
+                  <option value="financial-trace">قالب: سجل التحريات المالي والأصول</option>
+                </select>
+                <button type="button" class="mini-btn mini-btn-gold" id="btn-add-page">+ إضافة</button>
+              </div>
+            </div>
+
+            <div class="paste-tip-box">
+              💡 تلميح: تقدر تنسخ أي لقطة شاشة وتضغط <strong>Ctrl + V</strong> هنا لإضافتها فوراً كصورة دليل في الصفحة المفتوحة!
+            </div>
+
+            <div class="pages-list" id="editor-pages-list"></div>
+
+            <div class="selected-page-editor" id="selected-page-editor"></div>
+          </div>
+        </aside>
+
+        <!-- Main Book Preview Area -->
+        <main class="viewer-shell" id="viewer-shell">
+          <div class="court-banner" id="court-banner" style="display: none;">
+            <div class="court-banner-title">
+              <span class="court-badge" id="banner-case-num">CASE</span>
+              <span id="banner-case-title">ملف تحقيق قضائي</span>
+            </div>
+            <div class="court-banner-actions">
+              <button type="button" class="cv-btn" id="btn-back-to-edit">✏️ الرجوع للتعديل</button>
+              <button type="button" class="cv-btn cv-btn-gold" id="btn-banner-pdf">🖨️ حفظ PDF</button>
+            </div>
+          </div>
+
+          <div class="book-stage">
+            <div class="book-viewport">
+              <div class="book state-closed-front" id="dossier-book"></div>
+            </div>
+
+            <div class="book-controls">
+              <button type="button" class="cv-btn" id="btn-prev-spread">→ الصفحة السابقة</button>
+              <span class="spread-status" id="spread-status">الغلاف</span>
+              <div class="page-dots" id="page-dots"></div>
+              <select class="quick-jump-select" id="quick-jump-select" title="الانتقال السريع إلى صفحة"></select>
+              <button type="button" class="cv-btn" id="btn-sound-toggle" title="صوت تقليب الورق">🔊 صوت</button>
+              <button type="button" class="cv-btn cv-btn-gold" id="btn-next-spread">الصفحة التالية ←</button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: Full-Width Admin Dashboard -->
+    <section class="portal-view" id="view-admin">
+      <div class="portal-container">
+        <div class="portal-hero-bar">
+          <div>
+            <h1 class="portal-h1">🛡️ لوحة الإدارة والصلاحيات</h1>
+            <p class="portal-desc">إدارة أسماء المستخدمين وكلمات المرور، صلاحيات الأقسام والقضايا، وإعدادات الأمان.</p>
+          </div>
+          <button type="button" class="tb-btn tb-btn-primary" id="btn-admin-new-user">+ إضافة مستخدم جديد</button>
+        </div>
+
+        <div class="admin-dashboard-grid">
+          <!-- Column 1: Users & Permissions -->
+          <div class="admin-section-card">
+            <div class="pages-bar-header">
+              <span>👥 الحسابات والصلاحيات</span>
+            </div>
+            <div id="admin-users-list" class="admin-users-list"></div>
+
+            <div id="admin-user-form-wrap" class="admin-form-box" style="display: none;">
+              <input type="hidden" id="adm-user-id" />
+              <div class="form-row">
+                <div class="form-group">
+                  <label>الاسم الظاهر / الرتبة</label>
+                  <input type="text" id="adm-user-display" placeholder="مثال: المحقق سعد" />
+                </div>
+                <div class="form-group">
+                  <label>اللقب / الشارة</label>
+                  <input type="text" id="adm-user-badge" placeholder="CID / SWAT / JUDGE" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>اسم المستخدم (للدخول)</label>
+                  <input type="text" id="adm-user-username" dir="ltr" placeholder="saad_rp" />
+                </div>
+                <div class="form-group">
+                  <label>كلمة المرور</label>
+                  <input type="password" id="adm-user-password" dir="ltr" placeholder="اتركها فارغة إذا لا تريد تغييرها" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>نوع الحساب</label>
+                  <select id="adm-user-role">
+                    <option value="member">عضو / محقق / قاضي (بصلاحيات مخصصة)</option>
+                    <option value="admin">مسؤول نظام كامل (Admin)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>حالة الحساب</label>
+                  <select id="adm-user-active">
+                    <option value="true">مفعّل</option>
+                    <option value="false">معطّل / موقوف</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="admin-flags-grid">
+                <label class="flag-check"><input type="checkbox" id="adm-perm-create" checked /> إنشاء قضايا</label>
+                <label class="flag-check"><input type="checkbox" id="adm-perm-move" /> نقل بين الأقسام</label>
+                <label class="flag-check"><input type="checkbox" id="adm-perm-delete" /> حذف قضايا</label>
+                <label class="flag-check"><input type="checkbox" id="adm-perm-export" checked /> تصدير PDF/HTML</label>
+              </div>
+
+              <div id="adm-custom-perms-section">
+                <div class="admin-sub-title">صلاحيات الأقسام لهذا المستخدم:</div>
+                <div id="adm-dept-perms-list" class="adm-perms-list"></div>
+
+                <div class="admin-sub-title" style="margin-top:10px;">استثناءات وصلاحيات على قضايا محددة:</div>
+                <div id="adm-case-perms-list" class="adm-perms-list"></div>
+              </div>
+
+              <div class="inline-upload-row" style="margin-top:10px;justify-content:flex-end;">
+                <button type="button" class="mini-btn" id="btn-admin-cancel-user">إلغاء</button>
+                <button type="button" class="mini-btn mini-btn-gold" id="btn-admin-save-user">💾 حفظ المستخدم</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Departments + Security + Audit Log -->
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="admin-section-card">
+              <div class="pages-bar-header">
+                <span>🗂️ إدارة الأقسام</span>
+              </div>
+              <div class="inline-upload-row" style="margin:6px 0;">
+                <input type="text" id="adm-new-dept-icon" value="📂" style="width:52px;text-align:center;" />
+                <input type="text" id="adm-new-dept-name" placeholder="اسم القسم الجديد (مثال: مكافحة المخدرات)" />
+                <button type="button" class="mini-btn mini-btn-gold" id="btn-admin-add-dept">+ إضافة</button>
+              </div>
+              <div id="admin-depts-list" class="admin-depts-list"></div>
+            </div>
+
+            <div class="admin-section-card">
+              <div class="pages-bar-header">
+                <span>🔐 إعدادات الحماية وسجل النشاط</span>
+              </div>
+              <div class="admin-flags-grid" style="margin-top:6px;">
+                <label class="flag-check"><input type="checkbox" id="adm-set-require-login" checked /> تفعيل شاشة تسجيل الدخول</label>
+                <label class="flag-check"><input type="checkbox" id="adm-set-public-court" checked /> السماح بفتح رابط المحكمة بدون دخول</label>
+              </div>
+              <div class="form-row" style="margin-top:4px;">
+                <div class="form-group">
+                  <label>مهلة قفل الجلسة عند الخمول (دقائق)</label>
+                  <input type="number" id="adm-set-timeout" min="0" max="1440" placeholder="60 (0 = بدون قفل تلقائي)" />
+                </div>
+                <div class="form-group">
+                  <label>مفتاح Firebase Web API (اختياري للمصادقة المشددة)</label>
+                  <input type="text" id="adm-set-firebase-apikey" placeholder="AIzaSy... (اتركه فارغاً بدون مصادقة Firebase)" />
+                </div>
+              </div>
+              <div class="paste-tip-box" style="font-size:0.71rem;">
+                🔒 <strong>تأمين Firebase Auth (اختياري):</strong> عند إضافة Web API Key وربط البريد/كلمة المرور بحسابات المستخدمين، يتم إرسال <code>?auth=TOKEN</code> تلقائياً مع كل طلب، وعندها يمكنك تغيير Firebase Rules من <code>true</code> إلى <code>auth != null</code>.
+              </div>
+              <div class="pages-bar-header" style="margin-top:10px;">
+                <span class="admin-sub-title" style="margin:0;">آخر العمليات (Audit Log):</span>
+                <div class="inline-upload-row">
+                  <button type="button" class="mini-btn" id="btn-admin-export-logs-csv">📥 CSV</button>
+                  <button type="button" class="mini-btn" id="btn-admin-export-logs-json">📥 JSON</button>
+                  <button type="button" class="mini-btn mini-btn-gold" id="btn-admin-open-logs">📜 كل اللوقات</button>
+                </div>
+              </div>
+              <div id="admin-audit-log" class="admin-audit-log"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: Full Audit & Edit Logs Dashboard -->
+    <section class="portal-view" id="view-logs">
+      <div class="portal-container">
+        <div class="portal-hero-bar">
+          <div>
+            <h1 class="portal-h1">📜 سجل التعديلات واللوقات الكامل</h1>
+            <p class="portal-desc">تتبّع جميع تعديلات القضايا، القفل والاعتماد، التوقيعات وسلسلة الحيازة، الدخول والخروج، وتغييرات الصلاحيات.</p>
+          </div>
+          <div class="portal-hero-actions">
+            <button type="button" class="tb-btn" id="btn-export-logs-csv">📥 تصدير Excel (CSV)</button>
+            <button type="button" class="tb-btn tb-btn-primary" id="btn-export-logs-json">📥 تصدير JSON</button>
+            <button type="button" class="tb-btn tb-btn-danger" id="btn-clear-logs">🗑️ تفريغ السجل</button>
+          </div>
+        </div>
+
+        <div class="logs-filter-bar">
+          <input type="text" id="logs-search-input" class="portal-search-input" placeholder="🔍 ابحث في اللوقات بالمحقق، رقم القضية، أو تفاصيل التعديل..." />
+          <select id="logs-category-filter" class="template-select">
+            <option value="all">جميع التصنيفات</option>
+            <option value="edits">✏️ تعديلات القضايا والصفحات</option>
+            <option value="cases">📁 إنشاء / نقل / إسناد / قفل قضايا</option>
+            <option value="auth">🔐 الدخول والخروج وكلمات المرور</option>
+            <option value="admin">🛡️ المستخدمين والصلاحيات والأقسام</option>
+            <option value="export">📤 التصدير والتواقيع</option>
+          </select>
+        </div>
+
+        <div class="logs-stats-strip" id="logs-stats-strip"></div>
+
+        <div class="logs-table-card">
+          <div class="logs-table-scroll">
+            <table class="logs-table">
+              <thead>
+                <tr>
+                  <th>الوقت والتاريخ</th>
+                  <th>المستخدم / المحقق</th>
+                  <th>التصنيف</th>
+                  <th>القضية</th>
+                  <th>تفاصيل التعديل / الحدث</th>
+                </tr>
+              </thead>
+              <tbody id="logs-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: Config & Cloud Sync & Backup -->
+    <section class="portal-view" id="view-config">
+      <div class="portal-container">
+        <div class="portal-hero-bar">
+          <div>
+            <h1 class="portal-h1">⚙️ الكونفيق والنسخ الاحتياطي</h1>
+            <p class="portal-desc">ربط قاعدة البيانات السحابية، إدارة ملف config.js، وحفظ أو استيراد النسخ الاحتياطية.</p>
+          </div>
+        </div>
+
+        <div class="config-dashboard-grid">
           <div class="share-guide-card">
-            <h4>☁️ ربط قاعدة بيانات مجانية (لتشغيله على GitHub Pages)</h4>
-            <p style="margin:4px 0 8px;font-size:0.78rem;color:#b7c0ce;">
-              GitHub Pages مجاني، وإذا حطيت رابط <strong>Firebase Realtime Database</strong> هنا (أو داخل <code>config.js</code>) يصير أي شخص يفتح رابط GitHub يقدر يعدل وتنحفظ التعديلات للجميع:
+            <h4>☁️ ربط قاعدة بيانات Firebase (للمزامنة على GitHub Pages)</h4>
+            <p style="margin:4px 0 8px;font-size:0.8rem;color:#b7c0ce;">
+              الرابط محفوظ ويعمل أونلاين لمزامنة كل القضايا والأقسام والمستخدمين بين الأعضاء:
             </p>
-            <div class="inline-upload-row" style="margin-bottom:8px;">
+            <div class="inline-upload-row" style="margin-bottom:10px;">
               <input type="url" dir="ltr" id="cfg-firebase-url" placeholder="https://your-project-default-rtdb.firebaseio.com" />
               <button type="button" class="mini-btn mini-btn-gold" id="btn-save-firebase-url">ربط وحفظ</button>
             </div>
+            <p id="config-sync-status-box" style="margin:8px 0 12px;"></p>
+
+            <h4>💾 النسخ الاحتياطي والاستعادة</h4>
+            <div class="inline-upload-row" style="flex-wrap:wrap;gap:8px;margin-top:8px;">
+              <button type="button" class="tb-btn" id="btn-save-json">💾 حفظ نسخة احتياطية (JSON)</button>
+              <label class="tb-btn" for="input-load-json">
+                📂 استيراد نسخة (JSON)
+                <input type="file" id="input-load-json" accept=".json,application/json" hidden />
+              </label>
+              <button type="button" class="tb-btn tb-btn-danger" id="btn-reset-sample">↺ استعادة القالب</button>
+            </div>
           </div>
 
           <div class="share-guide-card">
-            <h4>⚙️ مزامنة ملف الكونفيق (config.js)</h4>
-            <p id="config-sync-status-box" style="margin:6px 0 10px;">جاري فحص حالة الاتصال...</p>
+            <h4>📄 معاينة وتصدير config.js</h4>
             <div class="inline-upload-row" style="flex-wrap:wrap;gap:6px;margin-bottom:10px;">
               <button type="button" class="mini-btn mini-btn-gold" id="btn-download-config-js">💾 تنزيل config.js</button>
               <button type="button" class="mini-btn" id="btn-copy-config-js">📋 نسخ الكونفيق</button>
               <button type="button" class="mini-btn" id="btn-reload-from-config">↻ قراءة من config.js</button>
             </div>
             <div class="form-group">
-              <label>معاينة حية لملف config.js (تتحدث مع كل تعديل)</label>
-              <textarea id="live-config-preview" readonly dir="ltr" style="min-height:140px;font-family:var(--font-mono);font-size:0.72rem;"></textarea>
+              <textarea id="live-config-preview" readonly dir="ltr" style="min-height:240px;font-family:var(--font-mono);font-size:0.74rem;"></textarea>
             </div>
           </div>
-
-          <div class="share-guide-card">
-            <h4>📤 المشاركة والرفع للدسكورد والمحكمة</h4>
-            <p>عندك خيارات مضمونة وكلها تحافظ على <strong>الصور والروابط القابلة للنقر</strong>:</p>
-            <ol>
-              <li>
-                <strong>رابط عرض مباشر للقاضي (عند استضافة الموقع أونلاين):</strong><br />
-                ينسخ رابط هذه القضية بوضع <strong>عرض المحكمة فقط</strong> (بدون أزرار تعديل):
-                <div style="margin-top:8px;">
-                  <button type="button" class="tb-btn tb-btn-primary" id="btn-copy-court-link" style="width:100%;justify-content:center;">
-                    🔗 نسخ رابط العرض للمحكمة (لهذه القضية)
-                  </button>
-                </div>
-              </li>
-              <li>
-                <strong>تحويل القضية لرابط ويب مجاني (Netlify Drop):</strong><br />
-                اضغط الزر بالأسفل لتحميل القضية الحالية باسم <code>index.html</code> داخل مجلد، ثم اسحب المجلد إلى <code>app.netlify.com/drop</code> وبيطلع لك رابط عام جاهز للدسكورد خلال ثواني!
-                <div style="margin-top:8px;">
-                  <button type="button" class="tb-btn" id="btn-export-netlify-index" style="width:100%;justify-content:center;">
-                    🌐 تصدير القضية كـ index.html (Netlify Drop)
-                  </button>
-                </div>
-              </li>
-              <li>
-                <strong>رفع الملف مباشرة في شات الدسكورد:</strong><br />
-                اضغط زر <strong>"تصدير ملف تفاعلي للدسكورد"</strong> بالأعلى لرفعه كملف <code>.html</code> واحد، أو اضغط <strong>"تصدير PDF"</strong> ثم <em>Save as PDF</em> مع تفعيل <em>Background graphics</em> ليبقى PDF قابلاً للنقر داخل الدسكورد.
-              </li>
-            </ol>
-          </div>
         </div>
-      </aside>
-
-      <!-- Main Book Preview Area -->
-      <main class="viewer-shell" id="viewer-shell">
-        <div class="court-banner" id="court-banner" style="display: none;">
-          <div class="court-banner-title">
-            <span class="court-badge" id="banner-case-num">CASE</span>
-            <span id="banner-case-title">ملف تحقيق قضائي</span>
-          </div>
-          <div class="court-banner-actions">
-            <button type="button" class="cv-btn" id="btn-back-to-edit">✏️ الرجوع للتعديل</button>
-            <button type="button" class="cv-btn cv-btn-gold" id="btn-banner-pdf">🖨️ حفظ PDF</button>
-          </div>
-        </div>
-
-        <div class="book-stage">
-          <div class="book-viewport">
-            <div class="book state-closed-front" id="dossier-book"></div>
-          </div>
-
-          <div class="book-controls">
-            <button type="button" class="cv-btn" id="btn-prev-spread">→ الصفحة السابقة</button>
-            <span class="spread-status" id="spread-status">الغلاف</span>
-            <div class="page-dots" id="page-dots"></div>
-            <select class="quick-jump-select" id="quick-jump-select" title="الانتقال السريع إلى صفحة"></select>
-            <button type="button" class="cv-btn" id="btn-sound-toggle" title="صوت تقليب الورق">🔊 صوت</button>
-            <button type="button" class="cv-btn cv-btn-gold" id="btn-next-spread">الصفحة التالية ←</button>
-          </div>
-        </div>
-      </main>
-    </div>
+      </div>
+    </section>
   </div>
 
   <!-- Print Container for PDF Export -->
@@ -1482,10 +2211,11 @@
   <!-- Toast Feedback -->
   <div class="toast-banner" id="toast-banner"></div>
 
-  <!-- Image Lightbox -->
+  <!-- Image & Bodycam Media Lightbox -->
   <div class="lightbox-overlay" id="lightbox-overlay">
     <button type="button" class="lightbox-close" id="lightbox-close">✕ إغلاق</button>
     <img id="lightbox-img" src="" alt="دليل مرئي" />
+    <div class="lightbox-media-slot" id="lightbox-media-slot" style="display: none;"></div>
     <div class="lightbox-caption" id="lightbox-caption"></div>
   </div>
 
@@ -1513,6 +2243,46 @@
           return "https://" + trimmed;
         }
         return trimmed;
+      }
+
+      function getMediaEmbedInfo(rawUrl) {
+        var href = normalizeUrl(rawUrl);
+        if (!href) return null;
+        var ytMatch = href.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i);
+        if (ytMatch) {
+          return {
+            kind: "iframe",
+            src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(ytMatch[1]) + "?autoplay=1&rel=0",
+            btnLabel: "▶ معاينة"
+          };
+        }
+        var streamMatch = href.match(/streamable\.com\/(?:e\/)?([A-Za-z0-9]{4,})/i);
+        if (streamMatch) {
+          return {
+            kind: "iframe",
+            src: "https://streamable.com/e/" + encodeURIComponent(streamMatch[1]),
+            btnLabel: "▶ معاينة"
+          };
+        }
+        var vimeoMatch = href.match(/vimeo\.com\/(?:video\/)?(\d{5,})/i);
+        if (vimeoMatch) {
+          return {
+            kind: "iframe",
+            src: "https://player.vimeo.com/video/" + encodeURIComponent(vimeoMatch[1]) + "?autoplay=1",
+            btnLabel: "▶ معاينة"
+          };
+        }
+        var cleanPath = href.split("?")[0].split("#")[0].toLowerCase();
+        if (/\.(mp4|webm|mov|ogg)$/.test(cleanPath)) {
+          return { kind: "video", src: href, btnLabel: "▶ تشغيل" };
+        }
+        if (/\.(mp3|wav|m4a|aac)$/.test(cleanPath)) {
+          return { kind: "audio", src: href, btnLabel: "🎧 استماع" };
+        }
+        if (/\.(png|jpe?g|webp|gif)$/.test(cleanPath)) {
+          return { kind: "image", src: href, btnLabel: "🖼️ عرض" };
+        }
+        return null;
       }
 
       function linkifyText(raw) {
@@ -1619,14 +2389,26 @@
                 .map(function (lnk) {
                   var href = normalizeUrl(lnk.url);
                   if (!href) return "";
+                  var titleTxt = lnk.label || href;
                   var badge = lnk.kind ? '<span class="link-type-badge">' + escapeHtml(lnk.kind) + "</span>" : "";
+                  var mediaInfo = getMediaEmbedInfo(href);
+                  var previewBtnHtml = mediaInfo
+                    ? '<button type="button" class="link-preview-btn" data-media-src="' +
+                      escapeHtml(href) +
+                      '" data-media-caption="' +
+                      escapeHtml(titleTxt) +
+                      '" title="تشغيل ومعاينة المقطع داخل الصفحة">' +
+                      escapeHtml(mediaInfo.btnLabel) +
+                      "</button>"
+                    : "";
                   return (
+                    '<div class="evidence-link-row">' +
                     '<a class="evidence-link-card" href="' +
                     escapeHtml(href) +
                     '" target="_blank" rel="noopener noreferrer">' +
                     '<div class="link-card-info">' +
                     '<div class="link-card-title">🔗 ' +
-                    escapeHtml(lnk.label || href) +
+                    escapeHtml(titleTxt) +
                     " " +
                     badge +
                     "</div>" +
@@ -1635,11 +2417,82 @@
                     "</div>" +
                     "</div>" +
                     '<span class="link-card-cta">فتح الرابط ↗</span>' +
-                    "</a>"
+                    "</a>" +
+                    previewBtnHtml +
+                    "</div>"
                   );
                 })
                 .join("");
               return '<div>' + headingL + '<div class="block-links">' + cards + "</div></div>";
+            }
+
+            /* Optional Module #13: Financial Trace */
+            if (b.type === "finance") {
+              var headingF = b.title ? '<h4 class="block-heading">' + escapeHtml(b.title) + "</h4>" : "";
+              var finRows = (b.rows || [])
+                .map(function (r) {
+                  return (
+                    "<tr>" +
+                    "<td>" + escapeHtml(r.asset || "—") + "</td>" +
+                    "<td>" + escapeHtml(r.account || "—") + "</td>" +
+                    '<td dir="ltr" style="font-family:var(--font-mono);font-weight:800;">' + escapeHtml(r.amount || "—") + "</td>" +
+                    "<td>" + escapeHtml(r.owner || "—") + "</td>" +
+                    "<td>" + escapeHtml(r.status || "—") + "</td>" +
+                    "</tr>"
+                  );
+                })
+                .join("");
+              return (
+                '<div>' +
+                headingF +
+                '<div class="custody-table-wrap"><table class="custody-table">' +
+                "<thead><tr><th>نوع الأصل / التحويل</th><th>الحساب / اللوحة / الموقع</th><th>المبلغ / القيمة</th><th>المالك / المستفيد</th><th>الحالة</th></tr></thead>" +
+                "<tbody>" +
+                (finRows || '<tr><td colspan="5" style="text-align:center;">لا توجد قيود مالية مسجلة</td></tr>') +
+                "</tbody></table></div></div>"
+              );
+            }
+
+            if (b.type === "custody") {
+              var headingC = b.title ? '<h4 class="block-heading">' + escapeHtml(b.title) + "</h4>" : "";
+              var rowsHtml = (b.rows || [])
+                .map(function (r) {
+                  return (
+                    "<tr>" +
+                    "<td>" + escapeHtml(r.item || "—") + "</td>" +
+                    "<td>" + escapeHtml(r.from || "—") + "</td>" +
+                    "<td>" + escapeHtml(r.to || "—") + "</td>" +
+                    "<td>" + escapeHtml(r.datetime || "—") + "</td>" +
+                    "<td>" + escapeHtml(r.note || "—") + "</td>" +
+                    "</tr>"
+                  );
+                })
+                .join("");
+              return (
+                '<div>' +
+                headingC +
+                '<div class="custody-table-wrap"><table class="custody-table">' +
+                "<thead><tr><th>الدليل / المضبوط</th><th>المُسلِّم</th><th>المُستلِم</th><th>التاريخ والوقت</th><th>ملاحظة</th></tr></thead>" +
+                "<tbody>" +
+                (rowsHtml || '<tr><td colspan="5" style="text-align:center;">لا توجد حركات مسجلة</td></tr>') +
+                "</tbody></table></div></div>"
+              );
+            }
+
+            if (b.type === "signature") {
+              var imgHtml = b.dataUrl
+                ? '<img class="signature-img" src="' + escapeHtml(b.dataUrl) + '" alt="توقيع رسمي" />'
+                : '<span style="font-size:0.74rem;color:#7a705b;">لم يتم التوقيع بعد</span>';
+              return (
+                '<div class="signature-box">' +
+                '<div class="signature-meta">' +
+                '<div style="font-weight:900;color:var(--ink-primary);">✍️ ' + escapeHtml(b.signerName || "توقيع رسمي") + "</div>" +
+                (b.signerRole ? '<div style="font-size:0.74rem;color:var(--ink-muted);">' + escapeHtml(b.signerRole) + "</div>" : "") +
+                (b.signedAt ? '<div style="font-size:0.68rem;color:#8a806b;">تاريخ الاعتماد: ' + escapeHtml(b.signedAt) + "</div>" : "") +
+                "</div>" +
+                imgHtml +
+                "</div>"
+              );
             }
 
             return "";
@@ -1693,11 +2546,17 @@
           ? '<img src="' + escapeHtml(meta.logo) + '" alt="شعار" />'
           : defaultCrestSvg();
 
+        var isManilaTheme = meta.theme === "manila-evidence" || meta.theme === "top-secret";
+        var folderTabHtml = isManilaTheme
+          ? '<div class="manila-tab-pill">' + escapeHtml(meta.caseNumber || "FILE") + "</div>"
+          : "";
+
         faces.push({
           kind: "cover",
           label: "الغلاف الأمامي",
           html:
             '<div class="page-surface cover-surface">' +
+            folderTabHtml +
             '<div class="cover-inner-frame">' +
             '<div class="cover-top">' +
             '<div class="cover-emblem">' +
@@ -1775,6 +2634,43 @@
           })
           .join("");
 
+        var suspectStatus = meta.suspectStatus || "قيد التحقيق";
+        var statusCls =
+          suspectStatus.indexOf("مفرج") !== -1 || suspectStatus.indexOf("بريء") !== -1
+            ? "status-green"
+            : suspectStatus.indexOf("تحقيق") !== -1
+            ? "status-blue"
+            : "";
+        var rapCountText = Number(meta.rapCount || 0) > 0 ? " • ⚠️ سوابق مسجلة: " + Number(meta.rapCount) : "";
+        var mugshotImgHtml = meta.suspectPhoto
+          ? '<img class="mugshot-photo" src="' +
+            escapeHtml(meta.suspectPhoto) +
+            '" alt="صورة المتهم" data-lightbox-src="' +
+            escapeHtml(meta.suspectPhoto) +
+            '" data-lightbox-caption="' +
+            escapeHtml(meta.suspect || "المتهم") +
+            '" />'
+          : '<div class="mugshot-photo" style="display:flex;align-items:center;justify-content:center;font-size:1.45rem;color:#c59d5f;cursor:default;">👤</div>';
+        var mugshotCardHtml =
+          '<div class="mugshot-card">' +
+          mugshotImgHtml +
+          '<div class="mugshot-info">' +
+          '<div style="font-weight:900;font-size:0.86rem;color:var(--ink-primary);">' +
+          escapeHtml(meta.suspect || "غير محدد") +
+          "</div>" +
+          '<div style="font-size:0.74rem;color:var(--ink-muted);">' +
+          escapeHtml(lblSuspectId) +
+          ": " +
+          escapeHtml(meta.suspectId || "—") +
+          escapeHtml(rapCountText) +
+          "</div>" +
+          '<span class="suspect-status-badge ' +
+          statusCls +
+          '">' +
+          escapeHtml(suspectStatus) +
+          "</span>" +
+          "</div></div>";
+
         faces.push({
           kind: "summary",
           label: "بطاقة القضية والفهرس",
@@ -1791,11 +2687,17 @@
             '<div class="page-stamp stamp-blue">معتمد للعرض</div>' +
             "</div>" +
             '<div class="page-body">' +
+            (meta.closedOriginLabel
+              ? '<div style="padding:7px 10px;border-radius:6px;background:rgba(169,35,35,0.12);border:1px solid rgba(169,35,35,0.4);color:var(--stamp-red);font-size:0.78rem;font-weight:800;">🔒 أرشيف القضايا المغلقة — مرسلة من قسم: ' +
+                escapeHtml(meta.closedOriginLabel) +
+                "</div>"
+              : "") +
             '<div class="stats-row">' +
             '<div class="stat-pill"><div class="stat-pill-num">' + pages.length + '</div><div class="stat-pill-lbl">صفحات التحقيق</div></div>' +
             '<div class="stat-pill"><div class="stat-pill-num">' + totalImages + '</div><div class="stat-pill-lbl">صور مرفقة</div></div>' +
             '<div class="stat-pill"><div class="stat-pill-num">' + totalLinks + '</div><div class="stat-pill-lbl">روابط أدلة</div></div>' +
             "</div>" +
+            mugshotCardHtml +
             '<div class="block-kv-grid">' +
             '<div class="kv-item"><span class="kv-label">' +
             escapeHtml(lblCourt) +
@@ -1961,6 +2863,7 @@
         var onEditPage = options.onEditPage;
         var lightboxOverlay = options.lightboxOverlay;
         var lightboxImg = options.lightboxImg;
+        var lightboxMediaSlot = lightboxOverlay ? lightboxOverlay.querySelector("#lightbox-media-slot") : null;
         var lightboxCaption = options.lightboxCaption;
         var lightboxClose = options.lightboxClose;
 
@@ -1977,7 +2880,56 @@
 
         function openLightbox(src, caption) {
           if (!lightboxOverlay) return;
+          if (lightboxMediaSlot) {
+            lightboxMediaSlot.style.display = "none";
+            lightboxMediaSlot.innerHTML = "";
+          }
+          lightboxImg.style.display = "block";
           lightboxImg.src = src;
+          lightboxCaption.textContent = caption || "";
+          lightboxOverlay.classList.add("open");
+        }
+
+        function openMediaPreview(rawUrl, caption) {
+          if (!lightboxOverlay) return;
+          var info = getMediaEmbedInfo(rawUrl);
+          if (!info) {
+            window.open(normalizeUrl(rawUrl), "_blank", "noopener,noreferrer");
+            return;
+          }
+          if (info.kind === "image") {
+            openLightbox(info.src, caption);
+            return;
+          }
+          if (!lightboxMediaSlot) {
+            window.open(normalizeUrl(rawUrl), "_blank", "noopener,noreferrer");
+            return;
+          }
+          lightboxImg.style.display = "none";
+          lightboxImg.src = "";
+          var mediaHtml = "";
+          if (info.kind === "iframe") {
+            mediaHtml =
+              '<iframe class="lightbox-media-frame" src="' +
+              escapeHtml(info.src) +
+              '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen frameborder="0"></iframe>';
+          } else if (info.kind === "video") {
+            mediaHtml =
+              '<video class="lightbox-media-frame" controls autoplay playsinline src="' +
+              escapeHtml(info.src) +
+              '"></video>';
+          } else if (info.kind === "audio") {
+            mediaHtml =
+              '<audio controls autoplay style="width:min(460px,90vw);" src="' +
+              escapeHtml(info.src) +
+              '"></audio>';
+          }
+          mediaHtml +=
+            '<a class="cv-btn" href="' +
+            escapeHtml(normalizeUrl(rawUrl)) +
+            '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">↗ فتح المصدر الأصلي</a>';
+          lightboxMediaSlot.innerHTML = mediaHtml;
+          lightboxMediaSlot.style.display = "flex";
           lightboxCaption.textContent = caption || "";
           lightboxOverlay.classList.add("open");
         }
@@ -1986,6 +2938,11 @@
           if (!lightboxOverlay) return;
           lightboxOverlay.classList.remove("open");
           lightboxImg.src = "";
+          lightboxImg.style.display = "block";
+          if (lightboxMediaSlot) {
+            lightboxMediaSlot.innerHTML = "";
+            lightboxMediaSlot.style.display = "none";
+          }
         }
 
         if (lightboxClose) {
@@ -2239,6 +3196,16 @@
           if (jumpBtn) {
             e.stopPropagation();
             jumpToFace(Number(jumpBtn.getAttribute("data-jump-face")));
+            return;
+          }
+
+          var mediaBtn = e.target.closest("[data-media-src]");
+          if (mediaBtn) {
+            e.stopPropagation();
+            openMediaPreview(
+              mediaBtn.getAttribute("data-media-src"),
+              mediaBtn.getAttribute("data-media-caption")
+            );
             return;
           }
 
