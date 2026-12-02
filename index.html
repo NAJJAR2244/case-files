@@ -1609,7 +1609,12 @@
     }
   </style>
 
-  <link rel="stylesheet" href="editor.css" />
+  <link rel="stylesheet" href="editor.css?v=20261203_5" />
+  <style>
+    /* Critical fallback guard so portal screens never stack even before external CSS refreshes */
+    .portal-view { display: none; }
+    .portal-view.active { display: flex; }
+  </style>
 </head>
 <body>
   <!-- Security Login Gate (Fingerprint + Username/Password) -->
@@ -3263,7 +3268,7 @@
     })(window);
   </script>
 
-  <script src="config.js"></script>
-  <script src="editor.js"></script>
+  <script src="config.js?v=20261203_5"></script>
+  <script src="editor.js?v=20261203_5"></script>
 </body>
 </html>
