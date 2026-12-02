@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملف التحقيق القضائي — FiveM Case Dossier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!--
+    Core Viewer Styles (embedded so Standalone Court HTML export works offline and over file://)
+  -->
+  <style id="court-styles">
+    :root {
+      --desk-bg: #111318;
+      --desk-accent: #1c212b;
+      --paper-bg: #f6f1e4;
+      --paper-edge: #e4dcc8;
+      --paper-line: #d6cbb3;
+      --cover-bg: #1b2432;
+      --cover-border: #c59d5f;
+      --ink-primary: #1a1d24;
+      --ink-secondary: #4a4f5c;
+      --ink-muted: #767b87;
+      --stamp-red: #a92323;
+      --stamp-blue: #1e4b85;
+      --stamp-green: #1d6b42;
+      --accent-gold: #c59d5f;
+      --link-bg: #eef2f8;
+      --link-border: #c4d1e5;
+      --link-color: #16488a;
+      --shadow-book: 0 28px 65px rgba(0, 0, 0, 0.65), 0 8px 20px rgba(0, 0, 0, 0.4);
+      --font-ar: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", Consolas, monospace;
+    }
+
+    /* Theme: Vintage Parchment Archive */
+    .viewer-shell[data-theme="vintage"],
+    .print-container[data-theme="vintage"] {
+      --paper-bg: #ede0c4;
+      --paper-edge: #d8c6a0;
+      --paper-line: #c7b288;
+      --ink-primary: #24190e;
+      --ink-secondary: #59442e;
+      --ink-muted: #7c654d;
+      --link-bg: #e4d6b8;
+      --link-border: #bfa574;
+      --link-color: #6b2d16;
+    }
+
+    .viewer-shell[data-theme="vintage"] .cover-surface,
+    .print-container[data-theme="vintage"] .cover-surface {
+      background:
+        radial-gradient(circle at 30% 20%, rgba(197, 157, 95, 0.14), transparent 55%),
+        linear-gradient(155deg, #331f16 0%, #21130d 65%, #160c08 100%);
+      border-color: rgba(212, 169, 106, 0.6);
+    }
+
+    /* Theme: Dark DOJ MDT */
+    .viewer-shell[data-theme="dark-mdt"],
+    .print-container[data-theme="dark-mdt"] {
+      --paper-bg: #161b24;
+      --paper-edge: #232b3a;
+      --paper-line: #2c3648;
+      --ink-primary: #eef2f8;
+      --ink-secondary: #a8b4c7;
+      --ink-muted: #7d899e;
+      --stamp-red: #f26464;
+      --stamp-blue: #60a5fa;
+      --stamp-green: #4ade80;
+      --link-bg: #1d2738;
+      --link-border: #334866;
+      --link-color: #7cc0ff;
+    }
+
+    .viewer-shell[data-theme="dark-mdt"] .page-surface,
+    .print-container[data-theme="dark-mdt"] .page-surface {
+      background-image:
+        radial-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 0),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.18));
+      border-color: #303b4f;
+    }
+
+    .viewer-shell[data-theme="dark-mdt"] .page-header,
+    .viewer-shell[data-theme="dark-mdt"] .page-footer {
+      background: rgba(10, 14, 20, 0.4);
+    }
+
+    .viewer-shell[data-theme="dark-mdt"] .block-heading {
+      color: #f3ead8;
+    }
+
+    .viewer-shell[data-theme="dark-mdt"] .block-kv-grid,
+    .viewer-shell[data-theme="dark-mdt"] .toc-item-btn,
+    .viewer-shell[data-theme="dark-mdt"] .block-image-card {
+      background: rgba(12, 16, 23, 0.72);
+      border-color: #2c3648;
+    }
+
+    .viewer-shell[data-theme="dark-mdt"] .toc-item-btn:hover {
+      background: #1f2736;
+    }
+
+    .viewer-shell[data-theme="dark-mdt"] .block-quote {
+      background: rgba(96, 165, 250, 0.08);
+      border-right-color: #60a5fa;
+    }
+
+    .viewer-shell[data-theme="dark-mdt"] .quote-text {
+      color: #dbeafe;
+    }
+
+    .viewer-shell[data-theme="dark-mdt"] .corner-turn-btn {
+      background: rgba(30, 39, 54, 0.92);
+      color: #e5e7eb;
+      border-color: rgba(197, 157, 95, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-ar);
+      background: radial-gradient(circle at 50% 35%, #1e2430 0%, #101318 70%, #090b0e 100%);
+      color: #f3f4f6;
+      min-height: 100vh;
+    }
+
+    /* Court Viewer Shell */
+    .viewer-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .court-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: rgba(14, 17, 23, 0.9);
+      border-bottom: 1px solid rgba(197, 157, 95, 0.25);
+      backdrop-filter: blur(8px);
+      z-index: 30;
+    }
+
+    .court-banner-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #f3ead8;
+    }
+
+    .court-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(197, 157, 95, 0.16);
+      border: 1px solid rgba(197, 157, 95, 0.45);
+      color: #e9c990;
+    }
+
+    .court-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cv-btn {
+      font-family: var(--font-ar);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.07);
+      color: #f3f4f6;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .cv-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(197, 157, 95, 0.55);
+    }
+
+    .cv-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .cv-btn-gold {
+      background: rgba(197, 157, 95, 0.2);
+      border-color: rgba(197, 157, 95, 0.6);
+      color: #f5deb3;
+    }
+
+    .cv-btn-gold:hover:not(:disabled) {
+      background: rgba(197, 157, 95, 0.34);
+    }
+
+    /* Stage & 3D Book */
+    .book-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 16px 18px;
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    .book-viewport {
+      position: relative;
+      width: 100%;
+      max-width: 1080px;
+      height: 680px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      direction: ltr; /* Physical 3D geometry is LTR; page contents set dir="rtl" */
+      perspective: 2500px;
+    }
+
+    .book {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.42, 0, 0.2, 1);
+    }
+
+    .book.state-closed-front {
+      transform: translateX(25%);
+    }
+
+    .book.state-closed-back {
+      transform: translateX(-25%);
+    }
+
+    .book.state-open {
+      transform: translateX(0);
+    }
+
+    /* Individual physical sheet on left stack (origin right = center spine) */
+    .sheet {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      transform-origin: right center;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.645, 0.045, 0.355, 1);
+      transform: rotateY(0deg);
+      pointer-events: none;
+    }
+
+    .sheet.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .sheet-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 10px 2px 2px 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow-book);
+    }
+
+    .sheet-face.face-front {
+      transform: rotateY(0deg);
+      border-radius: 10px 2px 2px 10px;
+    }
+
+    .sheet-face.face-back {
+      transform: rotateY(180deg);
+      border-radius: 2px 10px 10px 2px;
+    }
+
+    /* Strict pointer-event isolation so links/buttons never get blocked */
+    .sheet:not(.is-top-unflipped) .face-front,
+    .sheet.flipped .face-front {
+      pointer-events: none;
+    }
+
+    .sheet:not(.is-top-flipped) .face-back,
+    .sheet:not(.flipped) .face-back {
+      pointer-events: none;
+    }
+
+    .sheet.is-top-unflipped:not(.flipped) .face-front,
+    .sheet.is-top-flipped.flipped .face-back {
+      pointer-events: auto;
+    }
+
+    /* Paper & Cover Surfaces */
+    .page-surface {
+      width: 100%;
+      height: 100%;
+      direction: rtl;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(rgba(120, 95, 55, 0.045) 1px, transparent 0),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.35), rgba(220, 206, 178, 0.25));
+      background-size: 18px 18px, 100% 100%;
+      color: var(--ink-primary);
+      border: 1px solid #cfc3aa;
+    }
+
+    /* Inner spine shadow */
+    .face-front .page-surface::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 26px;
+      height: 100%;
+      background: linear-gradient(to left, rgba(25, 20, 10, 0.16), transparent);
+      pointer-events: none;
+    }
+
+    .face-back .page-surface::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 26px;
+      height: 100%;
+      background: linear-gradient(to right, rgba(25, 20, 10, 0.16), transparent);
+      pointer-events: none;
+    }
+
+    /* Cover Design */
+    .cover-surface {
+      background:
+        radial-gradient(circle at 30% 20%, rgba(197, 157, 95, 0.12), transparent 55%),
+        linear-gradient(155deg, #1d2738 0%, #131924 65%, #0e131c 100%);
+      color: #f3ead8;
+      border: 2px solid rgba(197, 157, 95, 0.55);
+      padding: 28px 30px;
+      justify-content: space-between;
+    }
+
+    .cover-inner-frame {
+      border: 1px solid rgba(197, 157, 95, 0.35);
+      border-radius: 8px;
+      height: 100%;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background: rgba(10, 14, 21, 0.28);
+    }
+
+    .cover-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .cover-emblem {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 2px solid rgba(197, 157, 95, 0.65);
+      background: rgba(197, 157, 95, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6px;
+    }
+
+    .cover-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .cover-agency {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #d9be8a;
+    }
+
+    .cover-case-num {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border: 1px solid rgba(197, 157, 95, 0.45);
+      border-radius: 4px;
+      background: rgba(197, 157, 95, 0.12);
+      color: #f5dfb2;
+    }
+
+    .cover-middle {
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .cover-title {
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+      font-weight: 900;
+      line-height: 1.35;
+      color: #ffffff;
+    }
+
+    .cover-subtitle {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #b8c2d1;
+    }
+
+    .cover-stamp {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 5px 16px;
+      border: 3px double #d94a4a;
+      color: #f06565;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      transform: rotate(-5deg);
+      border-radius: 4px;
+      background: rgba(169, 35, 35, 0.12);
+    }
+
+    .cover-meta {
+      border-top: 1px solid rgba(197, 157, 95, 0.3);
+      padding-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 14px;
+      font-size: 0.8rem;
+    }
+
+    .cover-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .cover-meta-label {
+      color: #9ba5b5;
+      font-size: 0.72rem;
+    }
+
+    .cover-meta-value {
+      color: #f2ead9;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .cover-open-hint {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: #d9be8a;
+    }
+
+    /* Regular Page Layout */
+    .page-header {
+      padding: 16px 24px 10px;
+      border-bottom: 2px solid var(--paper-line);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .page-header-main {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .page-kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .page-category-pill {
+      padding: 1px 8px;
+      border-radius: 4px;
+      background: #232c3d;
+      color: #f4ead5;
+      font-size: 0.7rem;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.35;
+    }
+
+    .page-stamp {
+      flex-shrink: 0;
+      padding: 3px 9px;
+      border: 2px solid var(--stamp-red);
+      color: var(--stamp-red);
+      font-size: 0.72rem;
+      font-weight: 900;
+      border-radius: 4px;
+      transform: rotate(-4deg);
+      background: rgba(169, 35, 35, 0.06);
+    }
+
+    .page-stamp.stamp-blue {
+      border-color: var(--stamp-blue);
+      color: var(--stamp-blue);
+      background: rgba(30, 75, 133, 0.06);
+    }
+
+    .page-stamp.stamp-green {
+      border-color: var(--stamp-green);
+      color: var(--stamp-green);
+      background: rgba(29, 107, 66, 0.06);
+    }
+
+    .page-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 24px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      scrollbar-width: thin;
+      scrollbar-color: #c2b59a transparent;
+    }
+
+    .page-body::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .page-body::-webkit-scrollbar-thumb {
+      background: #c2b59a;
+      border-radius: 4px;
+    }
+
+    .page-footer {
+      padding: 8px 24px;
+      border-top: 1px solid var(--paper-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .page-number-badge {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    /* Corner Page-Turn Buttons inside pages */
+    .corner-turn-btn {
+      position: absolute;
+      bottom: 8px;
+      z-index: 5;
+      border: 1px solid rgba(130, 112, 80, 0.35);
+      background: rgba(235, 224, 198, 0.92);
+      color: #362e20;
+      font-family: var(--font-ar);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .corner-turn-btn:hover {
+      background: #e2d2ae;
+      transform: translateY(-1px);
+    }
+
+    .face-front .corner-turn-btn {
+      left: 14px;
+    }
+
+    .face-back .corner-turn-btn {
+      right: 14px;
+    }
+
+    /* Content Blocks */
+    .block-text {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: var(--ink-primary);
+    }
+
+    .block-heading {
+      margin: 0 0 4px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #20293a;
+      border-right: 3px solid var(--stamp-red);
+      padding-right: 8px;
+    }
+
+    .block-paragraph {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .inline-auto-link {
+      color: var(--link-color);
+      font-weight: 700;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    .inline-auto-link:hover {
+      color: #0b2d5c;
+    }
+
+    .block-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px 10px;
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid var(--paper-line);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    .kv-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      border-bottom: 1px dashed rgba(180, 166, 140, 0.55);
+      padding-bottom: 4px;
+    }
+
+    .kv-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .kv-value {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      word-break: break-word;
+    }
+
+    .block-quote {
+      background: rgba(35, 44, 61, 0.06);
+      border-right: 4px solid #232c3d;
+      border-radius: 4px 0 0 4px;
+      padding: 10px 13px;
+    }
+
+    .quote-text {
+      margin: 0;
+      font-size: 0.87rem;
+      line-height: 1.7;
+      font-style: italic;
+      white-space: pre-wrap;
+      color: #1d2430;
+    }
+
+    .quote-speaker {
+      margin-top: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    /* Image Evidence Block */
+    .block-image-card {
+      background: #ffffff;
+      border: 1px solid #d5cab2;
+      border-radius: 6px;
+      padding: 8px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .evidence-img-wrap {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #14171d;
+      cursor: zoom-in;
+    }
+
+    .evidence-img-wrap img {
+      display: block;
+      width: 100%;
+      max-height: 230px;
+      object-fit: cover;
+      transition: transform 0.2s ease;
+    }
+
+    .evidence-img-wrap:hover img {
+      transform: scale(1.02);
+    }
+
+    .evidence-tag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(15, 20, 28, 0.82);
+      color: #f4d89f;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(197, 157, 95, 0.5);
+    }
+
+    .evidence-caption {
+      margin-top: 7px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Clickable Links Block */
+    .block-links {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .evidence-link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--link-bg);
+      border: 1px solid var(--link-border);
+      border-right: 4px solid var(--link-color);
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .evidence-link-card:hover {
+      background: #dfe9f7;
+      transform: translateX(-2px);
+      box-shadow: 0 3px 10px rgba(22, 72, 138, 0.14);
+    }
+
+    .link-card-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .link-card-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--link-color);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .link-type-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(22, 72, 138, 0.12);
+      color: var(--link-color);
+    }
+
+    .link-card-url {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .link-card-cta {
+      flex-shrink: 0;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 5px;
+      background: var(--link-color);
+      color: #ffffff;
+    }
+
+    /* Table of Contents Buttons */
+    .toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toc-item-btn {
+      width: 100%;
+      font-family: var(--font-ar);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--paper-line);
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--ink-primary);
+      cursor: pointer;
+      text-align: right;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc-item-btn:hover {
+      background: #ffffff;
+      border-color: var(--accent-gold);
+    }
+
+    .toc-item-title {
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .toc-item-page {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Bottom Navigation Bar */
+    .book-controls {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      z-index: 20;
+    }
+
+    .page-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .page-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .page-dot.active {
+      background: var(--accent-gold);
+      transform: scale(1.3);
+    }
+
+    .spread-status {
+      font-size: 0.82rem;
+      color: #d1d5db;
+      min-width: 110px;
+      text-align: center;
+    }
+
+    .quick-jump-select {
+      font-family: var(--font-ar);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #141923;
+      color: #f3ead8;
+      cursor: pointer;
+      max-width: 190px;
+    }
+
+    .page-watermark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .page-watermark span {
+      font-family: var(--font-mono);
+      font-size: 2.3rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: rgba(120, 105, 80, 0.065);
+      transform: rotate(-28deg);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .viewer-shell[data-theme="dark-mdt"] .page-watermark span {
+      color: rgba(200, 215, 240, 0.045);
+    }
+
+    .page-header,
+    .page-body,
+    .page-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-pill {
+      background: rgba(197, 157, 95, 0.14);
+      border: 1px solid rgba(197, 157, 95, 0.35);
+      border-radius: 6px;
+      padding: 7px 8px;
+      text-align: center;
+    }
+
+    .stat-pill-num {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .stat-pill-lbl {
+      font-size: 0.69rem;
+      color: var(--ink-secondary);
+      font-weight: 700;
+    }
+
+    .toc-item-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .toc-mini-badge {
+      font-size: 0.68rem;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(22, 72, 138, 0.1);
+      color: var(--link-color);
+      font-weight: 700;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 300;
+      padding: 10px 16px;
+      border-radius: 9px;
+      background: rgba(17, 23, 34, 0.96);
+      border: 1px solid rgba(197, 157, 95, 0.6);
+      color: #f5dfb2;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Lightbox for Images */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 10, 0.92);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lightbox-overlay.open {
+      display: flex;
+    }
+
+    .lightbox-overlay img {
+      max-width: 92vw;
+      max-height: 82vh;
+      border-radius: 8px;
+      border: 2px solid rgba(197, 157, 95, 0.5);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .lightbox-caption {
+      color: #f3ead8;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      left: 22px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-family: var(--font-ar);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Responsive Single-Page Mode on narrow screens */
+    @media (max-width: 920px) {
+      .book-viewport {
+        height: auto;
+        min-height: 540px;
+        perspective: none;
+        direction: rtl;
+      }
+
+      .book,
+      .book.state-closed-front,
+      .book.state-closed-back,
+      .book.state-open {
+        transform: none;
+        height: auto;
+      }
+
+      .sheet {
+        position: static;
+        width: 100%;
+        height: auto;
+        transform: none !important;
+        display: contents;
+      }
+
+      .sheet-face {
+        position: relative;
+        transform: none !important;
+        backface-visibility: visible;
+        width: 100%;
+        min-height: 540px;
+        display: none;
+        border-radius: 10px !important;
+      }
+
+      .sheet-face.mobile-active {
+        display: block;
+        pointer-events: auto !important;
+      }
+
+      .page-surface,
+      .cover-surface {
+        min-height: 540px;
+      }
+
+      .corner-turn-btn {
+        display: none;
+      }
+    }
+
+    /* Print / PDF Export Layout (preserves clickable <a> links!) */
+    .print-container {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #111 !important;
+      }
+
+      .court-banner,
+      .app-toolbar,
+      .editor-sidebar,
+      .book-stage,
+      .lightbox-overlay,
+      .toast-banner,
+      .page-edit-shortcut,
+      .modal-overlay {
+        display: none !important;
+      }
+
+      .print-container {
+        display: block !important;
+      }
+
+      .print-page {
+        page-break-after: always;
+        break-after: page;
+        min-height: 268mm;
+        border-radius: 6px;
+        overflow: hidden;
+        margin-bottom: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .print-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .print-page .page-body {
+        overflow: visible !important;
+      }
+
+      .print-page .corner-turn-btn {
+        display: none !important;
+      }
+
+      .evidence-img-wrap img {
+        max-height: 300px;
+      }
+    }
+  </style>
+
+  <link rel="stylesheet" href="editor.css" />
+</head>
+<body>
+  <div class="app-layout" id="app-layout">
+    <!-- Top App Toolbar -->
+    <header class="app-toolbar">
+      <div class="toolbar-brand">
+        <span class="brand-badge">FiveM DOJ</span>
+        <div>
+          <div class="brand-title">محرر ملفات التحقيق القضائية</div>
+          <div class="brand-sub" id="autosave-status">الحفظ التلقائي مفعّل</div>
+        </div>
+        <div class="case-switcher-bar">
+          <select id="case-switcher-select" class="case-switcher-select" title="التبديل بين ملفات القضايا"></select>
+          <button type="button" class="mini-btn mini-btn-gold" id="btn-toolbar-new-case">+ قضية جديدة</button>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <span class="sync-pill" id="config-sync-pill" title="حالة المزامنة مع ملف config.js">جاري الفحص...</span>
+        <button type="button" class="tb-btn" id="btn-toggle-mode">
+          👁️ معاينة وضع المحكمة
+        </button>
+        <button type="button" class="tb-btn tb-btn-primary" id="btn-export-court-html">
+          📤 تصدير ملف تفاعلي للدسكورد
+        </button>
+        <button type="button" class="tb-btn" id="btn-export-pdf">
+          🖨️ تصدير PDF
+        </button>
+        <button type="button" class="tb-btn" id="btn-save-json">
+          💾 حفظ مسودة
+        </button>
+        <label class="tb-btn" for="input-load-json">
+          📂 فتح مسودة
+          <input type="file" id="input-load-json" accept=".json,application/json" hidden />
+        </label>
+        <button type="button" class="tb-btn tb-btn-danger" id="btn-reset-sample">
+          ↺ استعادة القالب
+        </button>
+      </div>
+    </header>
+
+    <div class="app-workspace">
+      <!-- Editor Sidebar -->
+      <aside class="editor-sidebar" id="editor-sidebar">
+        <div class="editor-tabs editor-tabs-4">
+          <button type="button" class="editor-tab active" data-tab="cases">📁 القضايا</button>
+          <button type="button" class="editor-tab" data-tab="cover">🪪 الغلاف</button>
+          <button type="button" class="editor-tab" data-tab="pages">📄 الصفحات</button>
+          <button type="button" class="editor-tab" data-tab="share">⚙️ الكونفيق</button>
+        </div>
+
+        <!-- Tab 0: Multi-Case Manager -->
+        <div class="editor-panel active" id="panel-cases">
+          <div class="pages-bar-header">
+            <span>أرشيف القضايا (<span id="cases-total-count">0</span>)</span>
+            <div class="inline-upload-row">
+              <button type="button" class="mini-btn" id="btn-dup-current-case" title="نسخ القضية المفتوحة">📄 نسخ</button>
+              <button type="button" class="mini-btn mini-btn-gold" id="btn-create-case">+ قضية جديدة</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <input type="text" id="cases-search-input" placeholder="🔍 ابحث برقم القضية أو اسم المتهم أو العنوان..." />
+          </div>
+
+          <div class="cases-archive-list" id="cases-archive-list"></div>
+        </div>
+
+        <!-- Tab 1: Cover & Case Metadata -->
+        <div class="editor-panel" id="panel-cover">
+          <div class="form-group">
+            <label>الجهة / الوزارة / الإدارة</label>
+            <input type="text" id="meta-agency" placeholder="مثال: إدارة التحقيقات الجنائية - LSPD" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label data-label-for="caseNumber">رقم القضية</label>
+              <input type="text" id="meta-case-number" placeholder="CASE-2026-0418" />
+            </div>
+            <div class="form-group">
+              <label>الختم الرسمي على الغلاف</label>
+              <input type="text" id="meta-stamp" placeholder="محال للمحكمة / سري" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>عنوان ملف التحقيق</label>
+            <input type="text" id="meta-title" placeholder="عنوان القضية" />
+          </div>
+
+          <div class="form-group">
+            <label>الوصف المختصر على الغلاف</label>
+            <input type="text" id="meta-subtitle" placeholder="ملف تحقيق متكامل مرفوع إلى المحكمة العليا" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label data-label-for="suspect">اسم المتهم</label>
+              <input type="text" id="meta-suspect" />
+            </div>
+            <div class="form-group">
+              <label data-label-for="suspectId">رقم الهوية</label>
+              <input type="text" id="meta-suspect-id" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label data-label-for="officer">المحققين</label>
+              <input type="text" id="meta-officer" />
+            </div>
+            <div class="form-group">
+              <label data-label-for="date">التاريخ</label>
+              <input type="text" id="meta-date" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label data-label-for="court">المحكمة المختصة</label>
+            <input type="text" id="meta-court" placeholder="المحكمة الجنائية العليا - لوس سانتوس" />
+          </div>
+
+          <div class="form-group">
+            <label>شعار الغلاف (رابط صورة أو رفع ملف - اختياري)</label>
+            <div class="inline-upload-row">
+              <input type="text" id="meta-logo" placeholder="اتركه فارغاً للشعار الافتراضي أو الصق رابط صورة" />
+              <label class="mini-btn" for="input-logo-upload">
+                رفع صورة
+                <input type="file" id="input-logo-upload" accept="image/*" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>تصميم وثيم الملف</label>
+              <select id="meta-theme">
+                <option value="classic">رسمي (كحلي وذهبي + ورق كريمي)</option>
+                <option value="vintage">أرشيف قديم (بني جلدي + ورق عتيق)</option>
+                <option value="dark-mdt">نظام محكمة حديث (MDT داكن)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>العلامة المائية بالخلفية</label>
+              <select id="meta-watermark">
+                <option value="on">مفعّلة (رقم القضية)</option>
+                <option value="off">مخفية</option>
+              </select>
+            </div>
+          </div>
+
+          <details class="labels-customizer">
+            <summary>✏️ تعديل مسميات حقول الغلاف (تتعدل على الصورة مباشرة)</summary>
+            <div class="labels-customizer-grid">
+              <div class="form-group"><label>مسمى المتهم</label><input type="text" id="lbl-suspect" /></div>
+              <div class="form-group"><label>مسمى الهوية</label><input type="text" id="lbl-suspectId" /></div>
+              <div class="form-group"><label>مسمى المحقق</label><input type="text" id="lbl-officer" /></div>
+              <div class="form-group"><label>مسمى التاريخ</label><input type="text" id="lbl-date" /></div>
+              <div class="form-group"><label>مسمى المحكمة</label><input type="text" id="lbl-court" /></div>
+              <div class="form-group"><label>مسمى رقم القضية</label><input type="text" id="lbl-caseNumber" /></div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Tab 2: Pages & Content Blocks -->
+        <div class="editor-panel" id="panel-pages">
+          <div class="pages-bar-header">
+            <span>صفحات التحقيق</span>
+            <div class="inline-upload-row">
+              <button type="button" class="mini-btn" id="btn-undo-edit" disabled title="تراجع عن آخر خطوة (إضافة أو حذف)">↩️ تراجع</button>
+              <select id="select-page-template" class="template-select" title="اختر قالب صفحة">
+                <option value="blank">صفحة فارغة</option>
+                <option value="incident">قالب: محضر ضبط</option>
+                <option value="evidence">قالب: صور وروابط أدلة</option>
+                <option value="interrogation">قالب: استجواب وشهادة</option>
+                <option value="indictment">قالب: لائحة اتهام</option>
+              </select>
+              <button type="button" class="mini-btn mini-btn-gold" id="btn-add-page">+ إضافة</button>
+            </div>
+          </div>
+
+          <div class="paste-tip-box">
+            💡 تلميح: تقدر تنسخ أي لقطة شاشة وتضغط <strong>Ctrl + V</strong> هنا لإضافتها فوراً كصورة دليل في الصفحة المفتوحة!
+          </div>
+
+          <div class="pages-list" id="editor-pages-list"></div>
+
+          <div class="selected-page-editor" id="selected-page-editor">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Tab 3: Config Sync & Discord Sharing -->
+        <div class="editor-panel" id="panel-share">
+          <div class="share-guide-card">
+            <h4>☁️ ربط قاعدة بيانات مجانية (لتشغيله على GitHub Pages)</h4>
+            <p style="margin:4px 0 8px;font-size:0.78rem;color:#b7c0ce;">
+              GitHub Pages مجاني، وإذا حطيت رابط <strong>Firebase Realtime Database</strong> هنا (أو داخل <code>config.js</code>) يصير أي شخص يفتح رابط GitHub يقدر يعدل وتنحفظ التعديلات للجميع:
+            </p>
+            <div class="inline-upload-row" style="margin-bottom:8px;">
+              <input type="url" dir="ltr" id="cfg-firebase-url" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+              <button type="button" class="mini-btn mini-btn-gold" id="btn-save-firebase-url">ربط وحفظ</button>
+            </div>
+          </div>
+
+          <div class="share-guide-card">
+            <h4>⚙️ مزامنة ملف الكونفيق (config.js)</h4>
+            <p id="config-sync-status-box" style="margin:6px 0 10px;">جاري فحص حالة الاتصال...</p>
+            <div class="inline-upload-row" style="flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+              <button type="button" class="mini-btn mini-btn-gold" id="btn-download-config-js">💾 تنزيل config.js</button>
+              <button type="button" class="mini-btn" id="btn-copy-config-js">📋 نسخ الكونفيق</button>
+              <button type="button" class="mini-btn" id="btn-reload-from-config">↻ قراءة من config.js</button>
+            </div>
+            <div class="form-group">
+              <label>معاينة حية لملف config.js (تتحدث مع كل تعديل)</label>
+              <textarea id="live-config-preview" readonly dir="ltr" style="min-height:140px;font-family:var(--font-mono);font-size:0.72rem;"></textarea>
+            </div>
+          </div>
+
+          <div class="share-guide-card">
+            <h4>📤 المشاركة والرفع للدسكورد والمحكمة</h4>
+            <p>عندك خيارات مضمونة وكلها تحافظ على <strong>الصور والروابط القابلة للنقر</strong>:</p>
+            <ol>
+              <li>
+                <strong>رابط عرض مباشر للقاضي (عند استضافة الموقع أونلاين):</strong><br />
+                ينسخ رابط هذه القضية بوضع <strong>عرض المحكمة فقط</strong> (بدون أزرار تعديل):
+                <div style="margin-top:8px;">
+                  <button type="button" class="tb-btn tb-btn-primary" id="btn-copy-court-link" style="width:100%;justify-content:center;">
+                    🔗 نسخ رابط العرض للمحكمة (لهذه القضية)
+                  </button>
+                </div>
+              </li>
+              <li>
+                <strong>تحويل القضية لرابط ويب مجاني (Netlify Drop):</strong><br />
+                اضغط الزر بالأسفل لتحميل القضية الحالية باسم <code>index.html</code> داخل مجلد، ثم اسحب المجلد إلى <code>app.netlify.com/drop</code> وبيطلع لك رابط عام جاهز للدسكورد خلال ثواني!
+                <div style="margin-top:8px;">
+                  <button type="button" class="tb-btn" id="btn-export-netlify-index" style="width:100%;justify-content:center;">
+                    🌐 تصدير القضية كـ index.html (Netlify Drop)
+                  </button>
+                </div>
+              </li>
+              <li>
+                <strong>رفع الملف مباشرة في شات الدسكورد:</strong><br />
+                اضغط زر <strong>"تصدير ملف تفاعلي للدسكورد"</strong> بالأعلى لرفعه كملف <code>.html</code> واحد، أو اضغط <strong>"تصدير PDF"</strong> ثم <em>Save as PDF</em> مع تفعيل <em>Background graphics</em> ليبقى PDF قابلاً للنقر داخل الدسكورد.
+              </li>
+            </ol>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Book Preview Area -->
+      <main class="viewer-shell" id="viewer-shell">
+        <div class="court-banner" id="court-banner" style="display: none;">
+          <div class="court-banner-title">
+            <span class="court-badge" id="banner-case-num">CASE</span>
+            <span id="banner-case-title">ملف تحقيق قضائي</span>
+          </div>
+          <div class="court-banner-actions">
+            <button type="button" class="cv-btn" id="btn-back-to-edit">✏️ الرجوع للتعديل</button>
+            <button type="button" class="cv-btn cv-btn-gold" id="btn-banner-pdf">🖨️ حفظ PDF</button>
+          </div>
+        </div>
+
+        <div class="book-stage">
+          <div class="book-viewport">
+            <div class="book state-closed-front" id="dossier-book"></div>
+          </div>
+
+          <div class="book-controls">
+            <button type="button" class="cv-btn" id="btn-prev-spread">→ الصفحة السابقة</button>
+            <span class="spread-status" id="spread-status">الغلاف</span>
+            <div class="page-dots" id="page-dots"></div>
+            <select class="quick-jump-select" id="quick-jump-select" title="الانتقال السريع إلى صفحة"></select>
+            <button type="button" class="cv-btn" id="btn-sound-toggle" title="صوت تقليب الورق">🔊 صوت</button>
+            <button type="button" class="cv-btn cv-btn-gold" id="btn-next-spread">الصفحة التالية ←</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Print Container for PDF Export -->
+  <div class="print-container" id="print-container"></div>
+
+  <!-- Toast Feedback -->
+  <div class="toast-banner" id="toast-banner"></div>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox-overlay" id="lightbox-overlay">
+    <button type="button" class="lightbox-close" id="lightbox-close">✕ إغلاق</button>
+    <img id="lightbox-img" src="" alt="دليل مرئي" />
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <!--
+    Core Viewer & 3D Flipbook Engine (reused inside exported Standalone Court HTML)
+  -->
+  <script id="court-viewer-engine">
+    (function (global) {
+      "use strict";
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function normalizeUrl(raw) {
+        var trimmed = String(raw || "").trim();
+        if (!trimmed) return "";
+        if (/^(javascript|data|vbscript):/i.test(trimmed)) return "";
+        if (!/^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(trimmed)) {
+          return "https://" + trimmed;
+        }
+        return trimmed;
+      }
+
+      function linkifyText(raw) {
+        var safe = escapeHtml(raw);
+        var urlRegex = /(https?:\/\/[^\s<>"']+|www\.[^\s<>"']+)/gi;
+        return safe.replace(urlRegex, function (match) {
+          var href = normalizeUrl(match);
+          if (!href) return match;
+          return (
+            '<a class="inline-auto-link" href="' +
+            escapeHtml(href) +
+            '" target="_blank" rel="noopener noreferrer">' +
+            match +
+            "</a>"
+          );
+        });
+      }
+
+      function defaultCrestSvg() {
+        return (
+          '<svg viewBox="0 0 64 64" width="52" height="52" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<path d="M32 5L53 13V30C53 44 43.5 54 32 59C20.5 54 11 44 11 30V13L32 5Z" stroke="#C59D5F" stroke-width="2.5" fill="rgba(197,157,95,0.14)"/>' +
+          '<path d="M32 16L35.6 24.4L44.8 25.2L37.8 31.2L39.9 40.2L32 35.4L24.1 40.2L26.2 31.2L19.2 25.2L28.4 24.4L32 16Z" stroke="#F5DFB2" stroke-width="2" fill="rgba(245,223,178,0.22)"/>' +
+          "</svg>"
+        );
+      }
+
+      function renderBlocksHtml(blocks) {
+        if (!blocks || !blocks.length) {
+          return '<div class="block-text" style="color:#767b87;font-size:0.84rem;">لا يوجد محتوى مضاف في هذه الصفحة بعد.</div>';
+        }
+
+        return blocks
+          .map(function (b) {
+            if (b.type === "text") {
+              var heading = b.title ? '<h4 class="block-heading">' + escapeHtml(b.title) + "</h4>" : "";
+              return (
+                '<div class="block-text">' +
+                heading +
+                '<p class="block-paragraph">' +
+                linkifyText(b.content || "") +
+                "</p></div>"
+              );
+            }
+
+            if (b.type === "kv") {
+              var headingKv = b.title ? '<h4 class="block-heading">' + escapeHtml(b.title) + "</h4>" : "";
+              var items = (b.items || [])
+                .map(function (item) {
+                  return (
+                    '<div class="kv-item">' +
+                    '<span class="kv-label">' +
+                    escapeHtml(item.label || "") +
+                    "</span>" +
+                    '<span class="kv-value">' +
+                    linkifyText(item.value || "—") +
+                    "</span></div>"
+                  );
+                })
+                .join("");
+              return '<div>' + headingKv + '<div class="block-kv-grid">' + items + "</div></div>";
+            }
+
+            if (b.type === "quote") {
+              var speaker = b.speaker ? '<div class="quote-speaker">— ' + escapeHtml(b.speaker) + "</div>" : "";
+              return (
+                '<div class="block-quote">' +
+                '<p class="quote-text">"' +
+                linkifyText(b.content || "") +
+                '"</p>' +
+                speaker +
+                "</div>"
+              );
+            }
+
+            if (b.type === "image") {
+              if (!b.src) return "";
+              var tag = b.tag ? '<span class="evidence-tag">' + escapeHtml(b.tag) + "</span>" : "";
+              var caption = escapeHtml(b.caption || "دليل مرئي");
+              return (
+                '<div class="block-image-card">' +
+                '<div class="evidence-img-wrap" data-lightbox-src="' +
+                escapeHtml(b.src) +
+                '" data-lightbox-caption="' +
+                caption +
+                '">' +
+                '<img src="' +
+                escapeHtml(b.src) +
+                '" alt="' +
+                caption +
+                '" loading="lazy" />' +
+                tag +
+                "</div>" +
+                '<div class="evidence-caption"><span>' +
+                caption +
+                '</span><span style="font-size:0.7rem;color:#8a806b;">اضغط للتكبير 🔍</span></div>' +
+                "</div>"
+              );
+            }
+
+            if (b.type === "links") {
+              var headingL = b.title ? '<h4 class="block-heading">' + escapeHtml(b.title) + "</h4>" : "";
+              var cards = (b.links || [])
+                .map(function (lnk) {
+                  var href = normalizeUrl(lnk.url);
+                  if (!href) return "";
+                  var badge = lnk.kind ? '<span class="link-type-badge">' + escapeHtml(lnk.kind) + "</span>" : "";
+                  return (
+                    '<a class="evidence-link-card" href="' +
+                    escapeHtml(href) +
+                    '" target="_blank" rel="noopener noreferrer">' +
+                    '<div class="link-card-info">' +
+                    '<div class="link-card-title">🔗 ' +
+                    escapeHtml(lnk.label || href) +
+                    " " +
+                    badge +
+                    "</div>" +
+                    '<div class="link-card-url">' +
+                    escapeHtml(href) +
+                    "</div>" +
+                    "</div>" +
+                    '<span class="link-card-cta">فتح الرابط ↗</span>' +
+                    "</a>"
+                  );
+                })
+                .join("");
+              return '<div>' + headingL + '<div class="block-links">' + cards + "</div></div>";
+            }
+
+            return "";
+          })
+          .join("");
+      }
+
+      function countPageMedia(page) {
+        var imgs = 0;
+        var lnks = 0;
+        (page.blocks || []).forEach(function (b) {
+          if (b.type === "image" && b.src) imgs += 1;
+          if (b.type === "links" && Array.isArray(b.links)) {
+            lnks += b.links.filter(function (l) {
+              return Boolean(normalizeUrl(l.url));
+            }).length;
+          }
+        });
+        return { imgs: imgs, lnks: lnks };
+      }
+
+      function watermarkHtml(meta) {
+        if (meta.watermark === "off") return "";
+        var text = meta.caseNumber || "DOJ CASE FILE";
+        return '<div class="page-watermark"><span>' + escapeHtml(text) + "</span></div>";
+      }
+
+      function buildFaces(data, enableEditShortcut) {
+        var meta = data.meta || {};
+        var labels = meta.labels || {};
+        var lblSuspect = labels.suspect || "اسم المتهم";
+        var lblSuspectId = labels.suspectId || "رقم الهوية";
+        var lblOfficer = labels.officer || "المحققين";
+        var lblDate = labels.date || "التاريخ";
+        var lblCourt = labels.court || "المحكمة المختصة";
+        var lblCaseNumber = labels.caseNumber || "رقم القضية";
+
+        var pages = data.pages || [];
+        var faces = [];
+        var totalImages = 0;
+        var totalLinks = 0;
+
+        pages.forEach(function (p) {
+          var c = countPageMedia(p);
+          totalImages += c.imgs;
+          totalLinks += c.lnks;
+        });
+
+        // Face 0: Front Cover
+        var logoHtml = meta.logo
+          ? '<img src="' + escapeHtml(meta.logo) + '" alt="شعار" />'
+          : defaultCrestSvg();
+
+        faces.push({
+          kind: "cover",
+          label: "الغلاف الأمامي",
+          html:
+            '<div class="page-surface cover-surface">' +
+            '<div class="cover-inner-frame">' +
+            '<div class="cover-top">' +
+            '<div class="cover-emblem">' +
+            logoHtml +
+            "</div>" +
+            '<div class="cover-agency">' +
+            escapeHtml(meta.agency || "إدارة التحقيقات الجنائية") +
+            "</div>" +
+            '<div class="cover-case-num">' +
+            escapeHtml(meta.caseNumber || "CASE-001") +
+            "</div>" +
+            "</div>" +
+            '<div class="cover-middle">' +
+            '<h1 class="cover-title">' +
+            escapeHtml(meta.title || "ملف تحقيق رسمي") +
+            "</h1>" +
+            '<p class="cover-subtitle">' +
+            escapeHtml(meta.subtitle || "") +
+            "</p>" +
+            (meta.stamp ? '<div class="cover-stamp">' + escapeHtml(meta.stamp) + "</div>" : "") +
+            "</div>" +
+            "<div>" +
+            '<div class="cover-meta">' +
+            '<div class="cover-meta-item"><span class="cover-meta-label">' +
+            escapeHtml(lblSuspect) +
+            '</span><span class="cover-meta-value">' +
+            escapeHtml(meta.suspect || "—") +
+            "</span></div>" +
+            '<div class="cover-meta-item"><span class="cover-meta-label">' +
+            escapeHtml(lblSuspectId) +
+            '</span><span class="cover-meta-value">' +
+            escapeHtml(meta.suspectId || "—") +
+            "</span></div>" +
+            '<div class="cover-meta-item"><span class="cover-meta-label">' +
+            escapeHtml(lblOfficer) +
+            '</span><span class="cover-meta-value">' +
+            escapeHtml(meta.officer || "—") +
+            "</span></div>" +
+            '<div class="cover-meta-item"><span class="cover-meta-label">' +
+            escapeHtml(lblDate) +
+            '</span><span class="cover-meta-value">' +
+            escapeHtml(meta.date || "—") +
+            "</span></div>" +
+            "</div>" +
+            '<div class="cover-open-hint">◀ افتح الملف لتصفح صفحات القضية</div>' +
+            "</div>" +
+            "</div>" +
+            "</div>"
+        });
+
+        // Face 1: Inner Summary & Clickable Table of Contents
+        var tocItemsHtml = pages
+          .map(function (p, idx) {
+            var faceIndex = 2 + idx;
+            var media = countPageMedia(p);
+            var badges = "";
+            if (media.imgs) badges += '<span class="toc-mini-badge">🖼️ ' + media.imgs + "</span>";
+            if (media.lnks) badges += '<span class="toc-mini-badge">🔗 ' + media.lnks + "</span>";
+            return (
+              '<button type="button" class="toc-item-btn" data-jump-face="' +
+              faceIndex +
+              '">' +
+              '<span class="toc-item-title">' +
+              (idx + 1) +
+              ". " +
+              escapeHtml(p.title || "صفحة بدون عنوان") +
+              "</span>" +
+              '<span class="toc-item-badges">' +
+              badges +
+              '<span class="toc-item-page">صفحة ' +
+              (idx + 1) +
+              "</span></span>" +
+              "</button>"
+            );
+          })
+          .join("");
+
+        faces.push({
+          kind: "summary",
+          label: "بطاقة القضية والفهرس",
+          html:
+            '<div class="page-surface">' +
+            watermarkHtml(meta) +
+            '<div class="page-header">' +
+            '<div class="page-header-main">' +
+            '<div class="page-kicker"><span class="page-category-pill">بطاقة القضية والفهرس</span><span>' +
+            escapeHtml(meta.caseNumber || "") +
+            "</span></div>" +
+            '<h2 class="page-title">بيانات الإحالة وفهرس المحتويات</h2>' +
+            "</div>" +
+            '<div class="page-stamp stamp-blue">معتمد للعرض</div>' +
+            "</div>" +
+            '<div class="page-body">' +
+            '<div class="stats-row">' +
+            '<div class="stat-pill"><div class="stat-pill-num">' + pages.length + '</div><div class="stat-pill-lbl">صفحات التحقيق</div></div>' +
+            '<div class="stat-pill"><div class="stat-pill-num">' + totalImages + '</div><div class="stat-pill-lbl">صور مرفقة</div></div>' +
+            '<div class="stat-pill"><div class="stat-pill-num">' + totalLinks + '</div><div class="stat-pill-lbl">روابط أدلة</div></div>' +
+            "</div>" +
+            '<div class="block-kv-grid">' +
+            '<div class="kv-item"><span class="kv-label">' +
+            escapeHtml(lblCourt) +
+            '</span><span class="kv-value">' +
+            escapeHtml(meta.court || "—") +
+            "</span></div>" +
+            '<div class="kv-item"><span class="kv-label">' +
+            escapeHtml(lblCaseNumber) +
+            '</span><span class="kv-value">' +
+            escapeHtml(meta.caseNumber || "—") +
+            "</span></div>" +
+            '<div class="kv-item"><span class="kv-label">' +
+            escapeHtml(lblSuspect) +
+            '</span><span class="kv-value">' +
+            escapeHtml(meta.suspect || "—") +
+            "</span></div>" +
+            '<div class="kv-item"><span class="kv-label">' +
+            escapeHtml(lblOfficer) +
+            '</span><span class="kv-value">' +
+            escapeHtml(meta.officer || "—") +
+            "</span></div>" +
+            "</div>" +
+            '<div><h4 class="block-heading">فهرس صفحات الملف (اضغط للانتقال)</h4><div class="toc-list">' +
+            tocItemsHtml +
+            "</div></div>" +
+            "</div>" +
+            '<div class="page-footer"><span>' +
+            escapeHtml(meta.agency || "") +
+            '</span><span class="page-number-badge">فهرس الملف</span></div>' +
+            "</div>"
+        });
+
+        // User Investigation Pages
+        pages.forEach(function (p, idx) {
+          var stampClass = p.stampColor === "blue" ? "stamp-blue" : p.stampColor === "green" ? "stamp-green" : "";
+          var stampHtml = p.stamp ? '<div class="page-stamp ' + stampClass + '">' + escapeHtml(p.stamp) + "</div>" : "";
+          var editShortcutHtml = enableEditShortcut
+            ? '<button type="button" class="page-edit-shortcut" data-edit-page="' + escapeHtml(p.id) + '" title="فتح هذه الصفحة في المحرر">✏️ تعديل</button>'
+            : "";
+          faces.push({
+            kind: "page",
+            pageId: p.id,
+            label: "صفحة " + (idx + 1) + ": " + (p.title || "بدون عنوان"),
+            html:
+              '<div class="page-surface">' +
+              watermarkHtml(meta) +
+              '<div class="page-header">' +
+              '<div class="page-header-main">' +
+              '<div class="page-kicker"><span class="page-category-pill">' +
+              escapeHtml(p.category || "محضر تحقيق") +
+              "</span><span>" +
+              escapeHtml(meta.caseNumber || "") +
+              "</span>" +
+              editShortcutHtml +
+              "</div>" +
+              '<h2 class="page-title">' +
+              escapeHtml(p.title || "صفحة تحقيق") +
+              "</h2>" +
+              "</div>" +
+              stampHtml +
+              "</div>" +
+              '<div class="page-body">' +
+              renderBlocksHtml(p.blocks) +
+              "</div>" +
+              '<div class="page-footer"><span>' +
+              escapeHtml(meta.court || "المحكمة") +
+              '</span><span class="page-number-badge">صفحة ' +
+              (idx + 1) +
+              " من " +
+              pages.length +
+              "</span></div>" +
+              "</div>"
+          });
+        });
+
+        // Ensure even face count before adding Back Cover so Back Cover sits on the final back face
+        if (faces.length % 2 === 0) {
+          faces.push({
+            kind: "closing",
+            label: "ختام الملف",
+            html:
+              '<div class="page-surface">' +
+              watermarkHtml(meta) +
+              '<div class="page-header"><div class="page-header-main"><div class="page-kicker"><span class="page-category-pill">إقفال المحضر</span></div><h2 class="page-title">نهاية ملف التحقيق</h2></div><div class="page-stamp stamp-green">مكتمل</div></div>' +
+              '<div class="page-body" style="justify-content:center;align-items:center;text-align:center;">' +
+              '<div style="max-width:340px;padding:20px;border:2px dashed #c4b596;border-radius:8px;">' +
+              '<h3 style="margin:0 0 8px;">إقرار بصحة البيانات والمرفقات</h3>' +
+              '<p style="margin:0;font-size:0.86rem;line-height:1.7;color:var(--ink-secondary);">تم إعداد ورفع هذا الملف متضمناً كافة المحاضر والصور والروابط المرفقة لعرضه أمام هيئة المحكمة الموقرة.</p>' +
+              '<p style="margin:14px 0 0;font-weight:800;">المحقق: ' +
+              escapeHtml(meta.officer || "—") +
+              "</p>" +
+              "</div></div>" +
+              '<div class="page-footer"><span>' +
+              escapeHtml(meta.caseNumber || "") +
+              '</span><span class="page-number-badge">ختام الملف</span></div>' +
+              "</div>"
+          });
+        }
+
+        // Final Back Cover
+        faces.push({
+          kind: "back-cover",
+          label: "الغلاف الخلفي",
+          html:
+            '<div class="page-surface cover-surface">' +
+            '<div class="cover-inner-frame" style="justify-content:center;align-items:center;text-align:center;gap:14px;">' +
+            '<div class="cover-emblem">' +
+            logoHtml +
+            "</div>" +
+            '<div class="cover-case-num">' +
+            escapeHtml(meta.caseNumber || "CASE") +
+            "</div>" +
+            '<div style="font-size:1rem;font-weight:800;color:#f5dfb2;">نهاية ملف القضية</div>' +
+            '<div style="font-size:0.82rem;color:#9ba5b5;">' +
+            escapeHtml(meta.court || "") +
+            "</div>" +
+            "</div></div>"
+        });
+
+        return faces;
+      }
+
+      function playFlipAudio(enabled) {
+        if (!enabled) return;
+        try {
+          var AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!playFlipAudio._ctx) playFlipAudio._ctx = new AudioCtx();
+          var ctx = playFlipAudio._ctx;
+          if (ctx.state === "suspended") ctx.resume();
+          var duration = 0.11;
+          var sampleRate = ctx.sampleRate;
+          var buffer = ctx.createBuffer(1, Math.floor(sampleRate * duration), sampleRate);
+          var data = buffer.getChannelData(0);
+          for (var i = 0; i < data.length; i++) {
+            var env = Math.sin((i / data.length) * Math.PI);
+            data[i] = (Math.random() * 2 - 1) * env * 0.14;
+          }
+          var src = ctx.createBufferSource();
+          src.buffer = buffer;
+          var filter = ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.value = 1400;
+          filter.Q.value = 0.8;
+          src.connect(filter);
+          filter.connect(ctx.destination);
+          src.start();
+        } catch (err) {
+          // ignore audio errors
+        }
+      }
+
+      function createViewer(options) {
+        var shellEl = options.shellEl;
+        var bookEl = options.bookEl;
+        var dotsEl = options.dotsEl;
+        var statusEl = options.statusEl;
+        var prevBtn = options.prevBtn;
+        var nextBtn = options.nextBtn;
+        var quickJumpEl = options.quickJumpEl;
+        var soundBtn = options.soundBtn;
+        var printEl = options.printEl;
+        var onEditPage = options.onEditPage;
+        var lightboxOverlay = options.lightboxOverlay;
+        var lightboxImg = options.lightboxImg;
+        var lightboxCaption = options.lightboxCaption;
+        var lightboxClose = options.lightboxClose;
+
+        var currentData = null;
+        var faces = [];
+        var numSheets = 0;
+        var currentSheet = 0;
+        var mobileFaceIndex = 0;
+        var soundEnabled = true;
+
+        function isMobileMode() {
+          return window.innerWidth <= 920;
+        }
+
+        function openLightbox(src, caption) {
+          if (!lightboxOverlay) return;
+          lightboxImg.src = src;
+          lightboxCaption.textContent = caption || "";
+          lightboxOverlay.classList.add("open");
+        }
+
+        function closeLightbox() {
+          if (!lightboxOverlay) return;
+          lightboxOverlay.classList.remove("open");
+          lightboxImg.src = "";
+        }
+
+        if (lightboxClose) {
+          lightboxClose.addEventListener("click", closeLightbox);
+        }
+        if (lightboxOverlay) {
+          lightboxOverlay.addEventListener("click", function (e) {
+            if (e.target === lightboxOverlay) closeLightbox();
+          });
+        }
+
+        if (soundBtn) {
+          soundBtn.addEventListener("click", function () {
+            soundEnabled = !soundEnabled;
+            soundBtn.textContent = soundEnabled ? "🔊 صوت" : "🔇 صامت";
+          });
+        }
+
+        function updateVisualState() {
+          if (!bookEl) return;
+          var sheets = bookEl.querySelectorAll(".sheet");
+
+          if (currentSheet === 0) {
+            bookEl.className = "book state-closed-front";
+          } else if (currentSheet >= numSheets) {
+            bookEl.className = "book state-closed-back";
+          } else {
+            bookEl.className = "book state-open";
+          }
+
+          sheets.forEach(function (sheetEl, idx) {
+            var isFlipped = idx < currentSheet;
+            sheetEl.classList.toggle("flipped", isFlipped);
+            sheetEl.classList.toggle("is-top-unflipped", idx === currentSheet);
+            sheetEl.classList.toggle("is-top-flipped", idx === currentSheet - 1);
+
+            if (isFlipped) {
+              sheetEl.style.zIndex = String(idx + 1);
+            } else {
+              sheetEl.style.zIndex = String(numSheets - idx + 10);
+            }
+          });
+
+          // Mobile active face
+          var allFaces = bookEl.querySelectorAll(".sheet-face");
+          allFaces.forEach(function (fEl, idx) {
+            fEl.classList.toggle("mobile-active", idx === mobileFaceIndex);
+          });
+
+          // Dots & status text
+          if (dotsEl) {
+            var dots = dotsEl.querySelectorAll(".page-dot");
+            dots.forEach(function (d, i) {
+              if (isMobileMode()) {
+                d.classList.toggle("active", i === Math.floor(mobileFaceIndex / 2));
+              } else {
+                d.classList.toggle("active", i === currentSheet);
+              }
+            });
+          }
+
+          if (statusEl) {
+            if (isMobileMode()) {
+              statusEl.textContent = "وجه " + (mobileFaceIndex + 1) + " من " + faces.length;
+            } else if (currentSheet === 0) {
+              statusEl.textContent = "الغلاف الأمامي";
+            } else if (currentSheet === numSheets) {
+              statusEl.textContent = "الغلاف الخلفي";
+            } else {
+              statusEl.textContent = "عرض " + currentSheet + " من " + (numSheets - 1);
+            }
+          }
+
+          if (quickJumpEl && faces.length) {
+            var activeFace = isMobileMode() ? mobileFaceIndex : currentSheet === 0 ? 0 : Math.min(faces.length - 1, currentSheet * 2 - 1);
+            quickJumpEl.value = String(activeFace);
+          }
+
+          if (prevBtn) {
+            prevBtn.disabled = isMobileMode() ? mobileFaceIndex <= 0 : currentSheet <= 0;
+          }
+          if (nextBtn) {
+            nextBtn.disabled = isMobileMode()
+              ? mobileFaceIndex >= faces.length - 1
+              : currentSheet >= numSheets;
+          }
+        }
+
+        function goToSheet(targetSheet, silent) {
+          var clamped = Math.max(0, Math.min(numSheets, targetSheet));
+          if (clamped === currentSheet) return;
+          currentSheet = clamped;
+          mobileFaceIndex = Math.min(faces.length - 1, currentSheet * 2);
+          if (!silent) playFlipAudio(soundEnabled);
+          updateVisualState();
+        }
+
+        function next() {
+          if (isMobileMode()) {
+            if (mobileFaceIndex < faces.length - 1) {
+              mobileFaceIndex += 1;
+              currentSheet = Math.floor(mobileFaceIndex / 2);
+              playFlipAudio(soundEnabled);
+              updateVisualState();
+            }
+            return;
+          }
+          if (currentSheet < numSheets) {
+            goToSheet(currentSheet + 1);
+          }
+        }
+
+        function prev() {
+          if (isMobileMode()) {
+            if (mobileFaceIndex > 0) {
+              mobileFaceIndex -= 1;
+              currentSheet = Math.floor(mobileFaceIndex / 2);
+              playFlipAudio(soundEnabled);
+              updateVisualState();
+            }
+            return;
+          }
+          if (currentSheet > 0) {
+            goToSheet(currentSheet - 1);
+          }
+        }
+
+        function jumpToFace(faceIdx) {
+          if (isMobileMode()) {
+            mobileFaceIndex = Math.max(0, Math.min(faces.length - 1, faceIdx));
+            currentSheet = Math.floor(mobileFaceIndex / 2);
+            playFlipAudio(soundEnabled);
+            updateVisualState();
+            return;
+          }
+          var targetSheet = faceIdx % 2 === 0 ? faceIdx / 2 : (faceIdx + 1) / 2;
+          goToSheet(targetSheet);
+        }
+
+        function jumpToPageId(pageId) {
+          for (var i = 0; i < faces.length; i++) {
+            if (faces[i].pageId === pageId) {
+              jumpToFace(i);
+              return;
+            }
+          }
+        }
+
+        function render(data, preservePosition) {
+          currentData = data;
+          var theme = (data.meta && data.meta.theme) || "classic";
+          if (shellEl) shellEl.setAttribute("data-theme", theme);
+          if (printEl) printEl.setAttribute("data-theme", theme);
+
+          faces = buildFaces(data, Boolean(onEditPage));
+          numSheets = faces.length / 2;
+
+          if (!preservePosition) {
+            currentSheet = 0;
+            mobileFaceIndex = 0;
+          } else {
+            currentSheet = Math.max(0, Math.min(numSheets, currentSheet));
+            mobileFaceIndex = Math.max(0, Math.min(faces.length - 1, mobileFaceIndex));
+          }
+
+          var html = "";
+          for (var s = 0; s < numSheets; s++) {
+            var frontFace = faces[s * 2];
+            var backFace = faces[s * 2 + 1];
+
+            var frontCorner =
+              s < numSheets
+                ? '<button type="button" class="corner-turn-btn" data-turn="next">اقلب الصفحة ◀</button>'
+                : "";
+            var backCorner =
+              '<button type="button" class="corner-turn-btn" data-turn="prev">▶ الصفحة السابقة</button>';
+
+            html +=
+              '<div class="sheet" data-sheet="' +
+              s +
+              '">' +
+              '<div class="sheet-face face-front">' +
+              frontFace.html +
+              frontCorner +
+              "</div>" +
+              '<div class="sheet-face face-back">' +
+              backFace.html +
+              backCorner +
+              "</div>" +
+              "</div>";
+          }
+
+          bookEl.innerHTML = html;
+
+          if (dotsEl) {
+            var dotsHtml = "";
+            for (var d = 0; d <= numSheets; d++) {
+              dotsHtml += '<button type="button" class="page-dot" data-dot="' + d + '" title="عرض ' + d + '"></button>';
+            }
+            dotsEl.innerHTML = dotsHtml;
+          }
+
+          if (quickJumpEl) {
+            quickJumpEl.innerHTML = faces
+              .map(function (f, idx) {
+                return '<option value="' + idx + '">' + escapeHtml(f.label || "وجه " + (idx + 1)) + "</option>";
+              })
+              .join("");
+          }
+
+          // Render Print Container for PDF (without edit shortcut buttons)
+          if (printEl) {
+            var printFaces = onEditPage ? buildFaces(data, false) : faces;
+            printEl.innerHTML = printFaces
+              .filter(function (f) {
+                return f.kind !== "back-cover";
+              })
+              .map(function (f) {
+                return '<div class="print-page">' + f.html + "</div>";
+              })
+              .join("");
+          }
+
+          updateVisualState();
+        }
+
+        if (quickJumpEl) {
+          quickJumpEl.addEventListener("change", function () {
+            jumpToFace(Number(quickJumpEl.value));
+          });
+        }
+
+        // Delegated Clicks inside book
+        bookEl.addEventListener("click", function (e) {
+          var editBtn = e.target.closest("[data-edit-page]");
+          if (editBtn && onEditPage) {
+            e.stopPropagation();
+            onEditPage(editBtn.getAttribute("data-edit-page"));
+            return;
+          }
+
+          var turnBtn = e.target.closest("[data-turn]");
+          if (turnBtn) {
+            e.stopPropagation();
+            if (turnBtn.getAttribute("data-turn") === "next") next();
+            else prev();
+            return;
+          }
+
+          var jumpBtn = e.target.closest("[data-jump-face]");
+          if (jumpBtn) {
+            e.stopPropagation();
+            jumpToFace(Number(jumpBtn.getAttribute("data-jump-face")));
+            return;
+          }
+
+          var imgWrap = e.target.closest("[data-lightbox-src]");
+          if (imgWrap) {
+            e.stopPropagation();
+            openLightbox(
+              imgWrap.getAttribute("data-lightbox-src"),
+              imgWrap.getAttribute("data-lightbox-caption")
+            );
+          }
+        });
+
+        if (dotsEl) {
+          dotsEl.addEventListener("click", function (e) {
+            var dot = e.target.closest("[data-dot]");
+            if (dot) {
+              goToSheet(Number(dot.getAttribute("data-dot")));
+            }
+          });
+        }
+
+        if (prevBtn) prevBtn.addEventListener("click", prev);
+        if (nextBtn) nextBtn.addEventListener("click", next);
+
+        window.addEventListener("resize", updateVisualState);
+        window.addEventListener("keydown", function (e) {
+          var tag = (document.activeElement && document.activeElement.tagName) || "";
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+          if (lightboxOverlay && lightboxOverlay.classList.contains("open")) {
+            if (e.key === "Escape") closeLightbox();
+            return;
+          }
+          // In RTL Arabic book: ArrowLeft advances forward, ArrowRight goes back
+          if (e.key === "ArrowLeft") next();
+          if (e.key === "ArrowRight") prev();
+        });
+
+        return {
+          render: render,
+          next: next,
+          prev: prev,
+          goToSheet: goToSheet,
+          jumpToPageId: jumpToPageId,
+          normalizeUrl: normalizeUrl,
+          escapeHtml: escapeHtml
+        };
+      }
+
+      global.DossierViewer = {
+        createViewer: createViewer,
+        escapeHtml: escapeHtml,
+        normalizeUrl: normalizeUrl
+      };
+    })(window);
+  </script>
+
+  <script src="config.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>
